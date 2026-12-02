@@ -1,0 +1,117 @@
+[
+  {
+    "id": "my-interview-experience-at-demis-demisco",
+    "category": "iranian-company-interviews",
+    "title": "My Interview Experience at Demis (Demisco) as an AI Engineer",
+    "excerpt": "I interviewed at Demis for an AI Engineer position. From the confusing location and unnecessary paperwork to the technical questions and the interviewers' attitude, the experience left me with a pretty negative impression.",
+    "date": "2026-12-03",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "The Interview Experience"
+      },
+      {
+        "type": "paragraph",
+        "text": "I went to Demis for an interview for an AI Engineer position."
+      },
+      {
+        "type": "paragraph",
+        "text": "First of all, the company's location was quite difficult for me to find. At least, it wasn't as clear as I expected. Anyway, I arrived on time."
+      },
+      {
+        "type": "paragraph",
+        "text": "The initial interaction was fine. I got into the elevator, and we went to either the first or second floor. I honestly don't remember exactly. We entered a room, and they handed me a form and asked me to fill in my information."
+      },
+      {
+        "type": "paragraph",
+        "text": "The funny thing was that all the information they were asking for was already in my CV. I really don't understand why companies ask candidates to fill out a separate form with information they have already provided in their resumes. It's not like you're being hired on the spot or signing a contract. Why do you need all that information at this stage?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anyway, I filled it out out of respect for the company."
+      },
+      {
+        "type": "heading",
+        "text": "The Interviewers and Technical Questions"
+      },
+      {
+        "type": "paragraph",
+        "text": "Two people came in to interview me."
+      },
+      {
+        "type": "paragraph",
+        "text": "One was a bald guy who, honestly, didn't give me a very good impression. His overall attitude was quite strange."
+      },
+      {
+        "type": "paragraph",
+        "text": "The other was a girl whose face looked incredibly familiar to me. Even now, I sometimes wonder where I've seen her before. Maybe I went on a date with her at some point and simply forgot about it. Who knows! :))"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anyway, leaving the technical side of things aside, they started with the usual introductory questions: What have you worked on? What haven't you worked on? Have you worked with Django and Python before? Tell us what you did with them."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then the girl started asking questions about RAG. She asked about the differences between dense retrieval, reranking, lexical search, BM25, and similar things."
+      },
+      {
+        "type": "paragraph",
+        "text": "Honestly, some of the questions seemed pretty pointless to me. For example, one question was about how context is maintained in a chat. Questions like these, in my opinion, didn't really serve any useful purpose in that interview."
+      },
+      {
+        "type": "heading",
+        "text": "My Personal Situation That Day"
+      },
+      {
+        "type": "paragraph",
+        "text": "I should also mention something: I was having a really bad day when I went to that interview. I had a lot of personal issues on my mind, and I wasn't mentally prepared for an interview at all."
+      },
+      {
+        "type": "paragraph",
+        "text": "So, to be fair, my mental state that day wasn't exactly ideal either."
+      },
+      {
+        "type": "paragraph",
+        "text": "Still, my overall experience with the company wasn't good. I personally didn't like their interview process, and I didn't get a good feeling from the interviewers."
+      },
+      {
+        "type": "heading",
+        "text": "The Final Conversation and My Impression"
+      },
+      {
+        "type": "paragraph",
+        "text": "At the end of the interview, that same bald guy asked me something along the lines of whether I could work with Django code."
+      },
+      {
+        "type": "paragraph",
+        "text": "I said no. I mean, am I crazy? :))"
+      },
+      {
+        "type": "paragraph",
+        "text": "My interests are definitely more focused on web services and related areas, and that's the direction I want to work in."
+      },
+      {
+        "type": "heading",
+        "text": "My Final Opinion"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ultimately, I wouldn't recommend working at this company."
+      },
+      {
+        "type": "paragraph",
+        "text": "My impression was that their technical level was quite low, their approach was rather unprofessional, and they lacked basic professional ethics."
+      },
+      {
+        "type": "paragraph",
+        "text": "In my opinion, Demis isn't really worth that much. It's mostly just a name, and they're making money by relying on that name."
+      },
+      {
+        "type": "link",
+        "text": "Demis website",
+        "href": "https://demisco.com/"
+      }
+    ],
+    "publishedAt": "2026-12-02T23:16:53.433Z"
+  }
+]
