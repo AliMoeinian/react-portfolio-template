@@ -1,0 +1,169 @@
+[
+  {
+    "id": "my-interview-experience-at-payam-pardaz",
+    "category": "iranian-company-interviews",
+    "title": "My Interview Experience at Payam Pardaz as an AI Engineer",
+    "excerpt": "I had an online interview with Payam Pardaz for an AI Engineer position in their innovation department. It was the most technical company interview I have experienced so far, although the questions felt more focused on machine learning and neural networks than AI engineering.",
+    "date": "2026-12-04",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Before the Interview"
+      },
+      {
+        "type": "paragraph",
+        "text": "I interviewed with Payam Pardaz for an AI Engineer position within their innovation department."
+      },
+      {
+        "type": "paragraph",
+        "text": "The first interview was supposed to be online. They sent me a meeting link, but when the scheduled time arrived, the link was completely broken and didn't work."
+      },
+      {
+        "type": "paragraph",
+        "text": "They later called me and moved the interview to the next day."
+      },
+      {
+        "type": "paragraph",
+        "text": "This time, thankfully, the link worked :))"
+      },
+      {
+        "type": "heading",
+        "text": "The Most Technical Interview I Have Had"
+      },
+      {
+        "type": "paragraph",
+        "text": "Among all the companies I have interviewed with so far, this was definitely the most technical interview."
+      },
+      {
+        "type": "paragraph",
+        "text": "The first question was about RAG pipelines. They asked which tools I had worked with in each part of a RAG system and how familiar I was with the different components of the pipeline."
+      },
+      {
+        "type": "paragraph",
+        "text": "They then presented a scenario involving a medical model with specific accuracy and recall values and asked how I would compare it with another model."
+      },
+      {
+        "type": "paragraph",
+        "text": "They also asked me about Mixture of Experts and how it works."
+      },
+      {
+        "type": "paragraph",
+        "text": "Another question focused on the differences between two neural networks: one with a single hidden layer and another with ten hidden layers. They wanted to know how these models might behave differently across various scenarios."
+      },
+      {
+        "type": "heading",
+        "text": "Machine Learning Questions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A significant part of the interview focused on machine learning fundamentals."
+      },
+      {
+        "type": "paragraph",
+        "text": "They asked about the difference between bias and variance and how each one affects a machine learning model."
+      },
+      {
+        "type": "paragraph",
+        "text": "They also asked what I would do if the features in a dataset had a high level of correlation."
+      },
+      {
+        "type": "paragraph",
+        "text": "I mentioned approaches such as PCA and feature clustering. After I brought up feature clustering, they went deeper into that topic and asked more detailed questions about it."
+      },
+      {
+        "type": "paragraph",
+        "text": "There was also a basic question about hallucination in language models: what hallucination is, why it is a challenge, and what methods can be used to reduce it."
+      },
+      {
+        "type": "paragraph",
+        "text": "I answered that part completely and, in my opinion, quite well."
+      },
+      {
+        "type": "heading",
+        "text": "Was It Really an AI Engineering Interview?"
+      },
+      {
+        "type": "paragraph",
+        "text": "The entire interview lasted about one hour."
+      },
+      {
+        "type": "paragraph",
+        "text": "Although the position was called AI Engineer, I felt that many of the questions were more focused on neural networks and traditional machine learning concepts."
+      },
+      {
+        "type": "paragraph",
+        "text": "That may simply have reflected the background and interests of the person interviewing me. Another interviewer might have focused more on system design, deployment, APIs, RAG architecture, evaluation, or production AI pipelines."
+      },
+      {
+        "type": "paragraph",
+        "text": "Still, the questions were interesting and the interview was technically serious."
+      },
+      {
+        "type": "heading",
+        "text": "The Rest of Their Hiring Process"
+      },
+      {
+        "type": "paragraph",
+        "text": "They explained that this online interview was only the first evaluation stage."
+      },
+      {
+        "type": "paragraph",
+        "text": "After evaluating all the candidates, selected applicants would be invited to a more specialized in-person interview."
+      },
+      {
+        "type": "paragraph",
+        "text": "That interview would apparently include additional questions about AI, databases, programming, and related technical topics."
+      },
+      {
+        "type": "paragraph",
+        "text": "After that, there would be an HR interview."
+      },
+      {
+        "type": "paragraph",
+        "text": "The final stage would be a three-to-six-month trial or internship period. As I understood it, this period would still include a contract."
+      },
+      {
+        "type": "paragraph",
+        "text": "It sounds like a fairly long hiring process, so the salary and financial conditions would be especially important in deciding whether continuing through all these stages would be worthwhile."
+      },
+      {
+        "type": "heading",
+        "text": "My Overall Impression"
+      },
+      {
+        "type": "paragraph",
+        "text": "I didn't leave the interview with either a particularly good or particularly bad feeling."
+      },
+      {
+        "type": "paragraph",
+        "text": "The company didn't seem bad, but I also didn't immediately feel that it was an amazing opportunity."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the moment, I am still on the fence about it."
+      },
+      {
+        "type": "paragraph",
+        "text": "It may turn out to be a good company and a valuable opportunity, or it may not be the right place for me. A lot depends on the next interview, the actual responsibilities of the position, the working environment, and the salary they offer."
+      },
+      {
+        "type": "paragraph",
+        "text": "For now, I would place Payam Pardaz somewhere in the middle."
+      },
+      {
+        "type": "paragraph",
+        "text": "The interview was technically interesting, and I appreciated that the questions went beyond the usual surface-level conversation."
+      },
+      {
+        "type": "paragraph",
+        "text": "Now I have to wait and see what happens next."
+      },
+      {
+        "type": "link",
+        "text": "Payam Pardaz website",
+        "href": "https://payampardaz.com/"
+      }
+    ],
+    "publishedAt": "2026-12-04T07:00:11.362Z"
+  }
+]
