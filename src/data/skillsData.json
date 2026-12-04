@@ -8,7 +8,10 @@
       { "name": "LangChain", "icon": "link" },
       { "name": "LangGraph", "icon": "link" },
       { "name": "Agent Development & Tool Use", "icon": "robot" },
-      { "name": "Knowledge Graphs", "icon": "graph" }
+      { "name": "Knowledge Graphs", "icon": "graph" },
+      { "name": "CrewAI", "icon": "robot" },
+      { "name": "Context Engineering", "icon": "brain" },
+      { "name": "LLM Evaluation & Benchmarking", "icon": "research" }
     ]
   },
   {
@@ -17,7 +20,10 @@
       { "name": "Python", "icon": "python" },
       { "name": "Pandas", "icon": "table" },
       { "name": "NumPy", "icon": "function" },
-      { "name": "Data Visualization", "icon": "dashboard" }
+      { "name": "Data Visualization", "icon": "dashboard" },
+      { "name": "Matplotlib", "icon": "dashboard" },
+      { "name": "Seaborn", "icon": "dashboard" },
+      { "name": "Power BI", "icon": "dashboard" }
     ]
   },
   {
@@ -25,7 +31,17 @@
     "items": [
       { "name": "Apache Spark (PySpark)", "icon": "spark" },
       { "name": "Apache Kafka", "icon": "kafka" },
-      { "name": "Delta Lake", "icon": "delta" }
+      { "name": "Delta Lake", "icon": "delta" },
+      { "name": "Apache Iceberg", "icon": "storage" },
+      { "name": "HDFS", "icon": "storage" }
+    ]
+  },
+  {
+    "category": "Machine Learning Frameworks",
+    "items": [
+      { "name": "PyTorch", "icon": "brain" },
+      { "name": "scikit-learn", "icon": "brain" },
+      { "name": "Hugging Face Transformers", "icon": "brain" }
     ]
   },
   {
@@ -42,6 +58,8 @@
       { "name": "MySQL", "icon": "mysql" },
       { "name": "MongoDB", "icon": "mongodb" },
       { "name": "SQLite", "icon": "sqlite" },
+      { "name": "Neo4j", "icon": "graph" },
+      { "name": "ChromaDB", "icon": "storage" },
       { "name": "Object Storage (MinIO/S3)", "icon": "storage" }
     ]
   },

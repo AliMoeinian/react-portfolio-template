@@ -1,5 +1,8 @@
-export type CVEntry={id:string;title:string;organization?:string;period:string;start?:number;end?:number;points:string[];url?:string;label?:string};
-export const interests=['Large Language Models (LLMs)','Small Language Models (SLMs)','Agentic AI and Multi-Agent Systems','Retrieval-Augmented Generation (RAG)','Conversational AI'];
+import researchArticles from './ArticlesData.json';
+import portfolioProjects from './ProjectsData.json';
+
+export type CVEntry={id:string;title:string;organization?:string;period:string;start?:number;end?:number;points:string[];url?:string;label?:string;journalLink?:string};
+export const interests=['Large Language Models (LLMs)','Small Language Models (SLMs)','Agentic AI and Multi-Agent Systems','Retrieval-Augmented Generation (RAG)','Conversational AI','Temporal Reasoning in Language Models'];
 export const education=[
   {id:'masters',title:'M.Sc. Data Science',organization:'University of Isfahan',period:'2024 – Present',logo:'university-of-isfahan.webp',url:'https://www.ui.ac.ir/',points:['GPA: 18.84/20 | First Rank','Admitted as an Exceptional Talent','Thesis: A Knowledge Graph-based Multi-Agent Framework for Technical Documentation of Machine Learning Notebooks']},
   {id:'bachelors',title:'B.Sc. Computer Engineering',organization:'Islamic Azad University of Isfahan (Khorasgan)',period:'2020 – 2024',logo:'iau-khorasgan.webp',url:'https://isfahan.iau.ir/en',points:['GPA: 19.24/20 | First Rank | Top 1% university-wide','Received top student and exceptional talent awards']}
@@ -12,8 +15,9 @@ export const teaching:CVEntry[]=[
   {id:'database',title:'Advanced Database',period:'Oct 2025 – Feb 2026',start:2025.75,end:2026.08,url:'https://github.com/AliMoeinian/Advanced-Database-Projects-Fall-2025',points:['Delivered 6 end-to-end engineering projects on advanced indexing, ACID transactions, and LLM-powered Text-to-SQL','Provided hands-on training in Medallion Architecture, HDFS, MapReduce, and JSON/XML workflows']},
   {id:'algorithms',title:'Advanced Algorithms',period:'Oct 2025 – Feb 2026',start:2025.75,end:2026.08,points:['Designed project-based challenges on amortized analysis and optimization topics in collaboration with the TA team']},
   {id:'ml',title:'Machine Learning',period:'Oct 2025 – Feb 2026',start:2025.75,end:2026.08,url:'https://github.com/AliMoeinian/Machine-Learning-Preprocessing-EDA-Projects-Fall-2025',points:['Conducted a hands-on workshop on “Exploratory Data Analysis (EDA)” and designed the corresponding class project']},
-  {id:'semantic',title:'Semantic Web and Knowledge Graph',period:'Apr 2025 – Jun 2025',start:2025.25,end:2025.5,url:'https://github.com/AliMoeinian/Semantic-Web-Association-Rules-Projects-Spring-2025',points:['Collaborated with a TA team and delivered the “Association Rules” module projects','Designed and conducted a dedicated hands-on workshop on “Association Rules”','Delivered the final project, practical assignments, and assessments']}
-].map(e=>({...e,organization:'University of Isfahan'}));
+  {id:'semantic',title:'Semantic Web and Knowledge Graph',period:'Apr 2025 – Jun 2025',start:2025.25,end:2025.5,url:'https://github.com/AliMoeinian/Semantic-Web-Association-Rules-Projects-Spring-2025',points:['Collaborated with a TA team and delivered the “Association Rules” module projects','Designed and conducted a dedicated hands-on workshop on “Association Rules”','Delivered the final project, practical assignments, and assessments']},
+  {id:'programming-fundamentals',title:'Programming Fundamentals',organization:'Islamic Azad University of Isfahan',period:'Apr 2023 – Mar 2024',start:2023.25,end:2024.17,points:['Delivered seven hands-on C++ sessions using project-based exercises.','Taught technical search, clean code, communication, and problem-solving.']}
+].map(e=>({organization:'University of Isfahan',...e}));
 export const leadership:CVEntry[]=[
   {id:'mentor',title:'Lead Mentor & Head of Agent Development for B.Sc. Student Internships',organization:'Big Data Research Group | University of Isfahan',period:'July 2026 – Sep 2026',url:'https://aclanthology.org/2026.acl-long.1071/',label:'FinFRE-RAG · Paper',points:['Selected as primary mentor for 2 junior researchers joining the group, providing one-on-one mentorship on the FinFRE-RAG reimplementation.','Headed Agent Development for Paper2LaTeX project (3-member undergraduate team), including development of a Multi-Agent System for peer review.']},
   {id:'steel-2026',title:'Mobarakeh Steel Company',period:'July 2026 – Sep 2026',points:['Led the hands-on component of introductory data science workshops, covering Excel-based data analysis and practical AI tools.']},
@@ -23,30 +27,47 @@ export const leadership:CVEntry[]=[
   {id:'conference',title:'Booth Lead, 1st National Conference on AI in Traffic Control',period:'Feb 2025',points:['Presented the Big Data Research Group’s achievements','Facilitated discussions with academics, industry professionals, and policymakers']},
   {id:'podcast',title:'Founder and Host, Tech Career Podcast',period:'Jan 2023',points:['Produced a 4-episode interview series with senior engineers on computer science career paths, reaching 5K+ listeners']}
 ];
+const studentDashboard = portfolioProjects.find(project => project.slug === 'student-performance-analytics');
+
 export const projects:CVEntry[]=[
   {id:'maternal',title:'AI-Powered Maternal Care Assistant',organization:'Isfahan University of Medical Sciences',period:'Jun 2025 – Nov 2025',label:'Private Project',points:['Co-developed an AI-driven assistant for a digital maternal care platform','Implemented multi-agent coordination, long-term memory, and ethical AI guardrails','Led a 60-day pilot with 40+ active users']},
   {id:'persian',title:'Advanced Persian RAG Chatbot',period:'Course Final Project',points:['Designed a PDF-based RAG pipeline for Persian documents, integrating FAISS with BM25 re-ranking and achieving sub-minute response times on CPU, even for complex, multi-page files']},
   {id:'iot',title:'Industrial IoT Lakehouse Pipeline',period:'Course Final Project',points:['Implemented real-time streaming from Kafka to Superset via Apache Spark, Iceberg, MinIO, and Dremio']},
   {id:'taxi',title:'NYC Taxi Lakehouse Pipeline',period:'Course Final Project',points:['Built a Delta Lake and PySpark pipeline for ingestion, cleaning, and enrichment of a provided dataset']},
-  {id:'intern',title:'Backend Developer Intern',organization:'Snapp Carfix',period:'Feb 2023 – May 2023',points:['Contributed to production systems serving 1.5M+ users','Designed an IBAN conversion algorithm that automated year-end refunds, cutting processing time from months to hours for 9,000+ users']}
+  {id:'intern',title:'Backend Developer Intern',organization:'Snapp Carfix',period:'Feb 2023 – May 2023',points:['Contributed to production systems serving 1.5M+ users','Designed an IBAN conversion algorithm that automated year-end refunds, cutting processing time from months to hours for 9,000+ users']},
+  ...(studentDashboard ? [{
+    id: studentDashboard.slug,
+    title: studentDashboard.title,
+    organization: 'Adab High School',
+    period: 'Dec 2026',
+    url: studentDashboard.href ?? undefined,
+    points: [studentDashboard.description]
+  }] : [])
 ];
-export const articles:CVEntry[]=[
-  {id:'prompt',title:'Evaluating Prompt Engineering Techniques for RAG in Small Language Models: A Multi-Hop QA Approach',organization:'Journal of Computing and Security (JCS)',period:'2026',label:'Under Review',url:'https://arxiv.org/abs/2602.13890',points:['Large-scale study on 18,720 HotpotQA instances, achieved up to 84.5% performance improvement']},
-  {id:'detax',title:'Mitigating the Constraint Tax: A Two-Stage Reasoning-then-Alignment Framework for Temporal Reasoning in Small Language Models',organization:'16th International Conference on Computer and Knowledge Engineering (ICCKE)',period:'2026',label:'Submitted',url:'https://iccke.um.ac.ir/2026/en',points:['Introduced DeTaX, a framework decoupling temporal reasoning from syntax to mitigate SLM constraint tax.','Evaluated across 5 SOTA SLM models into sub-5B and 5B-10B scales, achieving up to +11.18% structured-text gains and significant overall accuracy improved of +7.98% and +7.70% for 3B models.']},
-  {id:'ministral',title:'A Behavioral Study of Multi-Agent RAG Across Ministral 3 Model Sizes: Evidence from TechQA',organization:'12th International Symposium on Telecommunications (IST)',period:'2026',label:'Submitted',url:'https://ist.itrc.ac.ir/2026/en',points:['Controlled behavioral study of multi-agent RAG across the Ministral 3 family (3B/8B/14B) on TechQA, evaluated via deterministic F1, LLM-as-a-judge, and RAGAS across 910 pooled instances.','Identified the verifier as the dominant driver of F1 gains (up to 0.105 pooled F1 drop when removed vs. ≤0.009 for the planner), and showed a verifier-equipped 3B model reaching 0.488 dev F1 70.5% above the 14B naive-RAG baseline.']}
-];
+export const articles:CVEntry[] = researchArticles.map(article => ({
+  id: article.id,
+  title: article.title,
+  organization: article.readTime,
+  period: article.date,
+  label: article.presentation ? `${article.status} · ${article.presentation}` : article.status,
+  url: article.link || article.venueUrl || undefined,
+  journalLink: article.journalLink,
+  points: article.id === 'ministral' ? [article.description, article.abstract] : [article.description]
+}));
 export const books:CVEntry[]=[
   {id:'emmet',title:'Emmet Plugin: A Practical Guide',period:'2022',url:'https://github.com/AliMoeinian/Emmet-Summary',points:['Practical guide to Emmet for faster HTML/CSS workflow']},
   {id:'python',title:'21 Days with Python',period:'2021',url:'https://github.com/AliMoeinian/21-Day-Python-Challenge',points:['Structured beginner-friendly Python book with daily exercises and projects']},
   {id:'git',title:'Git and GitHub',period:'2021',url:'https://github.com/AliMoeinian/Practical-summary-of-the-Git',points:['Beginner-friendly foundational guide to version control and collaboration']}
 ];
 export const skills:Record<string,string[]>={
-  'Research Skills':['RAG Pipeline','Multi-Agent Systems','NLP','Machine Learning','Knowledge Graphs','Context Engineering'],
+  'Research Skills':['RAG Pipeline','Multi-Agent Systems','NLP','Machine Learning','Knowledge Graphs','Context Engineering','LLM Evaluation & Benchmarking'],
   'ML Frameworks':['PyTorch','TensorFlow','scikit-learn','Hugging Face Transformers'],
-  'Data Engineering':['Apache Spark','Apache Kafka'],
+  'Data Analysis & Visualization':['NumPy','pandas','Matplotlib','Seaborn','Power BI'],
+  'Data Engineering':['Apache Spark (PySpark)','Apache Kafka','Delta Lake','Apache Iceberg','HDFS'],
   'Database Systems':['PostgreSQL','MySQL','SQLite','Neo4j','MongoDB','ChromaDB'],
-  'Frameworks, Tools & OS':['LangChain','LangGraph','CrewAI','Docker','Git','Linux'],
-  'Programming Languages':['Python','C++'],
+  'Frameworks, Tools & OS':['LangChain','LangGraph','CrewAI','Docker','Git','GitHub','Linux'],
+  'Programming Languages':['Python','C++','SQL'],
+  'Languages':['Persian (Native)','English (C1)'],
   'Professional Skills':['Scientific Writing','Research Mentorship','Technical Communication','Presentations','Teamwork','Problem-Solving']
 };
 export const references=[

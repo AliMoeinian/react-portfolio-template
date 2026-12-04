@@ -1,5 +1,23 @@
 [
     {
+      "title": "Student Performance Analytics Dashboard",
+      "subtitle": "Adab High School",
+      "location": "",
+      "date": "Dec 2026",
+      "icon": "faCode",
+      "description": "Built a Python pipeline for Excel grade records covering 393 students across 12 classes.",
+      "fullDescription": "Calculated credit-weighted averages, cohort rankings, and standardized scores. Deployed a dashboard for administrators to compare performance and generate individual and class-wide report cards. The public portfolio uses synthetic data."
+    },
+    {
+      "title": "Teaching Assistant – Machine Learning",
+      "subtitle": "University of Isfahan",
+      "location": "Isfahan Province, Iran",
+      "date": "Oct 2025 – Feb 2026",
+      "icon": "faChalkboardTeacher",
+      "description": "Led a hands-on workshop on exploratory data analysis.",
+      "fullDescription": "Designed the course project that accompanied the exploratory data analysis workshop."
+    },
+    {
       "title": "Workshop Mentor – Introduction to Data Science",
       "subtitle": "Esfahan's Mobarakeh Steel Company",
       "location": "Isfahan, Isfahan Province, Iran",
@@ -123,7 +141,7 @@
       "date": "Jun 2025 – nov 2026",
       "icon": "faCode",
       "description": "Developed AI-driven maternal healthcare platform.",
-      "fullDescription": "Co-developed a conversational AI assistant for a digital maternal care platform. Responsibilities included: designing a conversational agent, implementing long-term user memory, building frontend components for onboarding, and ensuring ethical AI use in healthcare."
+      "fullDescription": "Co-developed a conversational AI assistant for a digital maternal care platform. Responsibilities included: designing a conversational agent, implementing long-term user memory, building frontend components for onboarding, and ensuring ethical AI use in healthcare. Implemented multi-agent coordination and led a 60-day pilot with more than 40 active users."
     },
     {
       "title": "AI Workshop Mentor",
@@ -186,6 +204,6 @@
       "date": "Feb 2023 – May 2023",
       "icon": "faUserGraduate",
       "description": "Developed IT and soft skills in business environment.",
-      "fullDescription": "Collaborated on IT projects, gained familiarity with business systems and technologies, and improved soft skills such as teamwork, problem-solving, and communication in a dynamic business setting."
+      "fullDescription": "Collaborated on IT projects, gained familiarity with business systems and technologies, and improved soft skills such as teamwork, problem-solving, and communication in a dynamic business setting. Contributed to production systems serving more than 1.5 million users and designed an IBAN conversion algorithm that cut year-end refund processing from months to hours for more than 9,000 users."
     }
 ]

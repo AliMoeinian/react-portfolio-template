@@ -1,5 +1,18 @@
 [
   {
+    "slug": "student-performance-analytics",
+    "title": "Student Performance Analytics Dashboard",
+    "oneLiner": "Grade analysis and report cards for Adab High School.",
+    "description": "Built a Python pipeline to clean and validate Excel grade records for 393 students across 12 classes and calculate credit-weighted averages, cohort rankings, and standardized scores. Deployed an interactive dashboard to compare results by class, grade, and subject, explore distributions, and generate individual and class-wide report cards. The public portfolio uses synthetic data.",
+    "tags": ["Python", "Excel", "Data Visualization"],
+    "status": "Released",
+    "level": "Advanced",
+    "category": "Data Science & Analytics",
+    "image": null,
+    "href": "https://drive.google.com/drive/folders/1756FSkpFd-vtacYJ_KreGfhOXQFJ6LWu?usp=sharing",
+    "featured": true
+  },
+  {
     "slug": "web3-future-of-money",
     "title": "Web 3 and the Future of Money: Research & Strategic Insights",
     "oneLiner": "Strategic analysis of Web3, blockchain, and DeFi shaping next‑gen finance.",
