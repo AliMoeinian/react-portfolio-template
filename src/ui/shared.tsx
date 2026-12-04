@@ -2,7 +2,6 @@ import React from 'react';
 import Icon from './Icon';
 import { Link } from './router';
 export const destinations = [
-  {path:'/expertise', title:'Expertise', icon:'brain', text:'Where curiosity meets capability', tone:'blue'},
   {path:'/skills', title:'Skills & tools', icon:'layers', text:'The toolkit behind the work', tone:'purple'},
   {path:'/projects', title:'Selected projects', icon:'code', text:'Ideas, built into something real', tone:'blue'},
   {path:'/journey', title:'Career journey', icon:'journey', text:'The experiences along the way', tone:'cyan'},
@@ -11,10 +10,14 @@ export const destinations = [
   {path:'/publications', title:'Books & tutorials', icon:'book', text:'Knowledge, shared openly', tone:'cyan'},
   {path:'/achievements', title:'Achievements', icon:'award', text:'Milestones that mean something', tone:'amber'},
   {path:'/contact', title:'Let’s connect', icon:'mail', text:'Good things start with a conversation', tone:'blue'},
-  {path:'/digital-resume', title:'Digital Resume', icon:'education', text:'An interactive view of my academic work', tone:'amber'},
 ];
 export function PageHeader({eyebrow, title, description}: {eyebrow:string; title:string; description:string}) {
-  return <header className="page-heading"><Link to="/" className="back-link"><Icon name="arrow"/> Back to home</Link><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{description}</p></header>;
+  return <header className="page-heading">
+    <div className="page-heading-nav"><Link to="/" className="back-link"><Icon name="arrow"/> Back to home</Link>
+      <p className="eyebrow">{eyebrow.replace(/^\d+\s*\/\s*/, '')}</p>
+    </div>
+    <h1>{title}</h1><p className="lead">{description}</p>
+  </header>;
 }
 export function ExternalLink({href, children, className=''}: {href:string; children:React.ReactNode; className?:string}) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}<Icon name="diagonal"/><span className="sr-only"> (opens in a new tab)</span></a>;

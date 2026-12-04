@@ -1,15 +1,50 @@
 import React from 'react';
 import profile from '../data/profile.json';
-import projects from '../data/ProjectsData.json';
+import expertise from '../data/expertiseData.json';
 import Mascot from '../ui/Mascot';
-import Icon, {GlassIcon} from '../ui/Icon';
+import HomeChapterRail from '../ui/HomeChapterRail';
+import Icon from '../ui/Icon';
 import {Link} from '../ui/router';
-import {destinations} from '../ui/shared';
-export default function Home(){return <>
-  <section className="hero" aria-labelledby="hero-title">
-    <div className="hero-copy"><p className="eyebrow"><span className="tiny-star">✦</span> HELLO, AND WELCOME TO MY WORLD</p><h1 id="hero-title" className="hero-name">{profile.name.split(' ')[0]}<br/><em>{profile.name.split(' ').slice(1).join(' ')}.</em></h1><div className="hero-introduction"><span className="intro-rule"/><div><p className="hero-role">{profile.role}</p><p className="muted">{profile.study}</p></div></div><p className="hero-tagline">{profile.headline}</p><p className="hero-description">{profile.intro}</p></div>
-    <div className="hero-art mascot-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-glow"/><Mascot/></div>
-  </section>
-  {profile.opening.active && <Link to={profile.opening.href} className="opening-banner glass"><span className="opening-symbol"><Icon name="research"/><span className="status-dot"/></span><div><span className="opening-live"><i/> AVAILABLE NOW</span><span className="eyebrow">{profile.opening.label}</span><h2>{profile.opening.title}</h2><p>{profile.opening.description}</p></div><span className="circle-arrow"><Icon name="diagonal"/></span></Link>}
-<section className="explore-section" aria-labelledby="explore-title"><div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR NEXT CHAPTER</p><h2 id="explore-title">A few ways to get to know me<span>.</span></h2></div><span className="section-aside">Different paths. One curious mind.</span></div><div className="destination-grid">{destinations.map((d,i)=><Link to={d.path} className={`destination-card glass destination-${i}`} key={d.path}><div className="destination-top"><GlassIcon name={d.icon} tone={d.tone}/><span className="destination-number">{String(i+1).padStart(2,'0')}</span></div><div className="destination-bottom"><div><h3>{d.title}</h3><p>{d.text}</p>{d.path==='/projects'&&<span className="mini-stat">{projects.length} projects to explore</span>}</div><Icon name="diagonal"/></div></Link>)}</div></section>
-</>;}
+
+const expertiseDetails = [
+  {icon:'data', summary:'Data pipelines and model evaluation'},
+  {icon:'brain', summary:'Retrieval and multi-agent workflows'},
+  {icon:'layers', summary:'APIs and real-time data platforms'},
+  {icon:'research', summary:'Applied research and teaching'}
+];
+
+export default function Home() {
+  const [first, ...last] = profile.name.split(' ');
+  return <div className="portfolio-stack">
+    <section className="folio-hero" aria-labelledby="hero-title">
+      <div className="folio-hero-copy">
+        <h1 id="hero-title">{first}<br/>{last.join(' ')}<span>.</span></h1>
+        <p className="folio-role">{profile.role}<br/><span>{profile.study}</span></p>
+        <p className="folio-hero-subtitle">{profile.intro}</p>
+      </div>
+      <div className="folio-figure"><Mascot/></div>
+      <a className="folio-scroll" href="#about-ali" aria-label="Scroll to About"><span aria-hidden="true">↓</span></a>
+    </section>
+    <section className="folio-about" id="about-ali" aria-labelledby="about-ali-title">
+      <div><p className="eyebrow">About</p><h2 id="about-ali-title">{profile.headline}</h2></div>
+      <div><dl className="folio-expertise">
+          {expertise.map(({title},index)=><div key={title}>
+            <dt><span className="folio-expertise-mark"><Icon name={expertiseDetails[index].icon}/></span>{title}</dt>
+            <dd>{expertiseDetails[index].summary}</dd>
+          </div>)}
+        </dl>
+        {profile.opening.active && <Link className="folio-availability" to={profile.opening.href}>
+          <span className="eyebrow"><i aria-hidden="true"/> Available now · {profile.opening.label}</span>
+          <strong>{profile.opening.title} <Icon name="diagonal"/></strong>
+          <span>{profile.opening.description}</span>
+        </Link>}
+      </div>
+    </section>
+    <section id="chapters" className="folio-chapters" aria-labelledby="explore-title">
+      <p className="eyebrow">Choose your next chapter</p>
+      <h2 id="explore-title">A few ways to get to know me.</h2>
+      <p className="folio-chapters-aside">Different paths. One curious mind.</p>
+      <HomeChapterRail/>
+    </section>
+  </div>;
+}

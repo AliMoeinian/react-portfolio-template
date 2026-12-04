@@ -92,7 +92,6 @@
     "items": [
       { "name": "Python", "icon": "python" },
       { "name": "C++", "icon": "cpp" },
-      { "name": "JavaScript", "icon": "javascript" },
       { "name": "SQL", "icon": "sql" }
     ]
   }
