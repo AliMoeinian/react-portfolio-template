@@ -3,16 +3,7 @@ import publications from '../data/publicationsData.json';
 import achievements from '../data/achievementsData.json';
 import articles from '../data/ArticlesData.json';
 import Icon from '../ui/Icon';
-import {PageHeader,asset,ExternalLink} from '../ui/shared';
-const articleCovers:Record<string,string> = {
-  prompt:'0% 0%', detax:'50% 0%', ministral:'100% 0%',
-  'finfre-reranking':'0% 50%', debugbench:'50% 50%', tram:'100% 50%', 'medication-use':'0% 100%'
-};
-const bookCovers:Record<string,string> = {
-  'EMMET Plugin':'book-emmet', '21 Days with Python':'book-python', 'Git & GitHub':'book-git',
-  'Cyrus the Great':'book-cyrus', 'PyScript Tutorial':'book-pyscript',
-  'Open Source Licenses':'book-licenses', 'Numeronyms in Software':'book-numeronyms'
-};
+import {PageHeader,ExternalLink} from '../ui/shared';
 function displayDate(date:string){return /^\d{4}$/.test(date)?date:new Date(`${date}T00:00:00`).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});}
 
 function ResearchCard({article:a}:{article:(typeof articles)[number]}) {
@@ -46,17 +37,16 @@ function ResearchCard({article:a}:{article:(typeof articles)[number]}) {
     setOpen(false);
   }
 
-  return <article className="glass research-card" data-abstract-open={open}>
+  return <article className="research-card" data-abstract-open={open}>
     <div className="research-face" ref={face} aria-hidden={open || undefined}>
-      <div className="research-art">
-        <div className="research-cover-art" style={{backgroundPosition:articleCovers[a.id] || '50% 100%'}} aria-hidden="true"/>
-        <span className={`paper-status paper-status-${a.status.toLowerCase().replace(/ /g,'-')}`}>{a.status}</span>
-      </div>
       <div className="research-copy">
-        {a.category&&<div className="research-meta"><span className="pill">{a.category}</span></div>}
-        {a.venueUrl?<ExternalLink href={a.venueUrl} className="paper-venue">{a.readTime}</ExternalLink>:<span className="paper-venue">{a.readTime}</span>}
-        {'presentation' in a&&a.presentation&&<span className="pill">{a.presentation}</span>}
+        <div className="research-meta">
+          <span className={`paper-status paper-status-${a.status.toLowerCase().replace(/ /g,'-')}`}>{a.status}</span>
+          {a.category&&<span className="index-label">{a.category}</span>}
+          {'presentation' in a&&a.presentation&&<span className="index-label">{a.presentation}</span>}
+        </div>
         <h2>{a.title}</h2><p>{a.description}</p>
+        {a.venueUrl?<ExternalLink href={a.venueUrl} className="paper-venue">{a.readTime}</ExternalLink>:<span className="paper-venue">{a.readTime}</span>}
         {a.abstract&&<button type="button" className="research-abstract-toggle" ref={reveal} aria-expanded={open}
           aria-controls={panelId} onClick={()=>setOpen(true)}>More details · Abstract <Icon name="arrow"/></button>}
         <div className="research-bottom"><time dateTime={a.date}>{displayDate(a.date)}</time>{'journalLink' in a&&a.journalLink&&<ExternalLink href={a.journalLink} className="text-link">Journal article</ExternalLink>}{a.link?<ExternalLink href={a.link} className="button primary">Read paper</ExternalLink>:<div className="paper-unavailable"><button className="button" disabled>Read paper</button><span>Link not available yet</span></div>}</div>
@@ -88,15 +78,14 @@ export default function Library({page}:{page:string}){
   </>;
   return <>
     <PageHeader eyebrow="07 / THE OPEN BOOKSHELF" title="Learn something. Pass it on." description="Persian books and tutorials, written to make technology more approachable. Most are freely available."/>
-    <div className="books-grid">{publications.map(book=><article className="cover-tile book-cover" key={book.title}>
-      <img className="cover-tile-art" src={asset(bookCovers[book.title])||asset(book.img)} alt="" loading="lazy"/>
-      <span className="cover-label">{book.year}</span>
-      <div className="cover-tile-copy">
-        <p className="eyebrow">{book.category}</p><h2>{book.title}</h2><p>{book.description}</p>
-        {book.downloadable&&book.downloadUrl
-          ? <ExternalLink href={book.downloadUrl} className="cover-tile-action">Explore free resource</ExternalLink>
-          : <span className="publication-note"><Icon name="book"/> Officially published · Print edition</span>}
+    <div className="folio-index">{publications.map(book=><article className="index-entry" key={book.title}>
+      <div>
+        <p className="index-meta">{book.category}<time dateTime={book.year}>{book.year}</time></p>
+        <h2>{book.title}</h2><p>{book.description}</p>
       </div>
+      {book.downloadable&&book.downloadUrl
+        ? <ExternalLink href={book.downloadUrl} className="index-action">View resource</ExternalLink>
+        : <span className="index-label">Print edition</span>}
     </article>)}</div>
   </>;
 }

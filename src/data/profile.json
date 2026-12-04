@@ -4,7 +4,7 @@
   "study": "M.Sc. Student in Data Science",
   "headline": "Turning intelligence into impact.",
   "intro": "Language Models, Multi-Agent Systems, and RAG are topics I never get tired of exploring, researching, and learning more about.",
-  "cv": "https://drive.google.com/file/d/1jb6_98jkVz5Q9YK1544gE0FtLLNNfUmN/view?usp=sharing",
+  "cv": "https://drive.google.com/file/d/1-nR9eGrfY63ptKlLB_y_8dgT2bHRIQPL/view?usp=sharing",
   "opening": {
     "active": true,
     "label": "OPEN FOR COLLABORATION",
@@ -16,7 +16,6 @@
     { "name": "GitHub", "href": "https://github.com/AliMoeinian", "icon": "code" },
     { "name": "LinkedIn", "href": "https://www.linkedin.com/in/alimoeinian1/", "icon": "linkedin" },
     { "name": "Google Scholar", "href": "https://scholar.google.com/citations?user=iPgbWYkAAAAJ&hl=en", "icon": "education" },
-    { "name": "X", "href": "https://x.com/alim0einian", "icon": "x" },
     { "name": "ORCID", "href": "https://orcid.org/0009-0002-1232-3379", "icon": "orcid" }
   ]
 }

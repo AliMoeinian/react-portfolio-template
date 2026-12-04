@@ -1,4 +1,4 @@
-import React, {lazy, Suspense, useEffect, useRef} from 'react';
+import React, {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {Router, Link, useRoute} from './ui/router';
 import Icon from './ui/Icon';
 import {destinations} from './ui/shared';
@@ -12,11 +12,38 @@ const Journey = lazy(()=>import('./pages/Journey'));
 const Library = lazy(()=>import('./pages/Library'));
 const Contact = lazy(()=>import('./pages/Contact'));
 const Archive = lazy(()=>import('./archive/Archive'));
+let homeIntroPlayed = false;
+
 function Shell() {
   const {path} = useRoute();
+  const [homePhase,setHomePhase] = useState<'intro'|'reveal'|'ready'>(()=>
+    path==='/' && !window.location.hash && !homeIntroPlayed &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'intro' : 'ready');
+  const intro = homePhase==='intro';
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
   const destination = destinations.find(d => path === d.path || path.startsWith(d.path+'/'));
+  useEffect(()=>{
+    if(homePhase==='ready') return;
+    homeIntroPlayed = true;
+    if(path!=='/') {
+      setHomePhase('ready');
+      return;
+    }
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finish = ()=>setHomePhase('ready');
+    const key = (event: KeyboardEvent)=>{if(event.key==='Tab' || event.key==='Escape') finish();};
+    const timer = window.setTimeout(()=>setHomePhase(intro?'reveal':'ready'),intro?3940:1720);
+    window.addEventListener('keydown',key);
+    window.addEventListener('hashchange',finish);
+    preference.addEventListener('change',finish);
+    return ()=>{
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown',key);
+      window.removeEventListener('hashchange',finish);
+      preference.removeEventListener('change',finish);
+    };
+  },[homePhase,intro,path]);
   useEffect(()=> {
     window.scrollTo({top:0, behavior:'auto'});
     if (!first.current) main.current?.focus({preventScroll:true});
@@ -30,20 +57,25 @@ function Shell() {
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://alimoeinian.top${path}`);
   },[path,destination]);
   let page: React.ReactNode;
-  if(path==='/') page=<Home/>;
+  if(path==='/') page=<Home intro={intro}/>;
   else if(path==='/skills') page=<Explore/>;
   else if(path==='/projects' || path.startsWith('/projects/')) page=<Projects key={path}/>;
   else if(path==='/journey' || path==='/education') page=<Journey key={path} education={path==='/education'}/>;
   else if(['/articles','/publications','/achievements'].includes(path)) page=<Library key={path} page={path}/>;
   else if(path==='/contact') page=<Contact/>;
   else page=<section className="empty-state glass"><span className="eyebrow">404 / A SMALL DETOUR</span><h1>This path is still unexplored.</h1><Link to="/" className="button primary">Back to home <Icon name="arrow"/></Link></section>;
-  return <div className={`site-shell editorial-shell ${path==='/'?'editorial-home':''}`}>
+  return <div className={`site-shell editorial-shell ${path==='/'?'editorial-home':''}`}
+    data-home-intro={path==='/' && intro ? true : undefined}
+    data-home-reveal={path==='/' && homePhase==='reveal' ? true : undefined}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="site-header">
       <div className="header-actions"><Link className="button header-contact" to="/contact">Let’s talk <Icon name="diagonal"/></Link><ChapterDial key={path} path={path}/></div>
     </header>
     <main ref={main} id="main-content" tabIndex={-1} className={path==='/'?'home-main':'page-main'}><Suspense fallback={<div className="loading-state" role="status">Opening this chapter…</div>}>{page}</Suspense></main>
-    <footer className="site-footer"><Link to="/" className="footer-name">Ali Moeinian<span>Curiosity, made tangible.</span></Link><p>© {new Date().getFullYear()} · Built with care & ChatGPT.<br/><a href="https://github.com/yujisatojr/react-portfolio-template" target="_blank" rel="noreferrer">Original template</a> · Cover art with ChatGPT.</p></footer>
+    <footer className="site-footer">
+      <Link to="/" className="footer-name"><strong className="footer-signature">{profile.name}</strong><span>Curiosity, made tangible.</span></Link>
+      <p>© {new Date().getFullYear()} · Built with care & ChatGPT.<br/>Cover art with ChatGPT.</p>
+    </footer>
   </div>;
 }
 function SiteRoutes(){

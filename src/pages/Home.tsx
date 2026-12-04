@@ -13,16 +13,27 @@ const expertiseDetails = [
   {icon:'research', summary:'Applied research and teaching'}
 ];
 
-export default function Home() {
+function TypedName({text,start=0}:{text:string;start?:number}) {
+  return <>{Array.from(text,(letter,index)=><span className="folio-letter" key={index}
+    style={{'--letter-index':start+index} as React.CSSProperties}>{letter}</span>)}</>;
+}
+
+export default function Home({intro}:{intro:boolean}) {
   const [first, ...last] = profile.name.split(' ');
+  const surname = last.join(' ');
   return <div className="portfolio-stack">
-    <section className="folio-hero" aria-labelledby="hero-title">
+    <section className="folio-hero" aria-labelledby="hero-title"
+      style={{'--intro-name-count':profile.name.length} as React.CSSProperties}>
       <div className="folio-hero-copy">
-        <h1 id="hero-title">{first}<br/>{last.join(' ')}<span>.</span></h1>
-        <p className="folio-role">{profile.role}<br/><span>{profile.study}</span></p>
+        <h1 id="hero-title" aria-label={profile.name}>
+          {intro?<TypedName text={first}/>:first}<br/>
+          {intro?<TypedName text={surname} start={first.length}/>:surname}
+          <span className="folio-name-dot folio-letter" style={{'--letter-index':profile.name.length - 1} as React.CSSProperties} aria-hidden="true">.</span>
+        </h1>
+        <p className="folio-role"><strong>{profile.role}</strong><br/><span>{profile.study}</span></p>
         <p className="folio-hero-subtitle">{profile.intro}</p>
       </div>
-      <div className="folio-figure"><Mascot/></div>
+      <div className="folio-figure"><Mascot intro={intro}/></div>
       <a className="folio-scroll" href="#about-ali" aria-label="Scroll to About"><span aria-hidden="true">↓</span></a>
     </section>
     <section className="folio-about" id="about-ali" aria-labelledby="about-ali-title">

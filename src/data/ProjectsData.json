@@ -107,7 +107,7 @@
   },
   {
     "slug": "digital-health-assistant",
-    "title": "AI-Powered Digital Health Assistant (In Development)",
+    "title": "AI-Powered Digital Health Assistant",
     "oneLiner": "Conversational health assistant with search‑augmented intelligence.",
     "description": "Co‑developing a privacy‑respecting agent with persistent context, real‑time knowledge retrieval, and onboarding UI for long‑term wellness engagement.",
     "tags": [
@@ -126,7 +126,7 @@
   },
   {
     "slug": "insideforge",
-    "title": "InsideForge (In Development)",
+    "title": "InsideForge",
     "oneLiner": "Blending code, intelligence, and insight — details under wraps.",
     "description": "An ambitious platform in the making, pushing how programming knowledge is transformed, documented, and explored.",
     "tags": [
@@ -143,7 +143,7 @@
   },
   {
     "slug": "healthagent",
-    "title": "HealthAgent — Personalized AI Wellness Coach (In Development)",
+    "title": "HealthAgent — Personalized AI Wellness Coach",
     "oneLiner": "Adaptive fitness, nutrition, and wellness plans via an AI agent.",
     "description": "Collects essential metrics, understands goals, and generates evolving plans for weight loss/gain/maintenance with secure handling of sensitive data.",
     "tags": [
