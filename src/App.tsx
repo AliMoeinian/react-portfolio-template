@@ -1,4 +1,4 @@
-import React, {lazy, Suspense, useEffect, useRef, useState} from 'react';
+import React, {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {Router, Link, useRoute} from './ui/router';
 import Icon from './ui/Icon';
 import {destinations} from './ui/shared';
@@ -9,6 +9,7 @@ import {saveArchiveProgress} from './ui/archiveAccess';
 const Explore = lazy(()=>import('./pages/Explore'));
 const Projects = lazy(()=>import('./pages/Projects'));
 const Journey = lazy(()=>import('./pages/Journey'));
+const Talks = lazy(()=>import('./pages/Talks'));
 const Library = lazy(()=>import('./pages/Library'));
 const Contact = lazy(()=>import('./pages/Contact'));
 const Archive = lazy(()=>import('./archive/Archive'));
@@ -21,7 +22,7 @@ function Shell() {
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'intro' : 'ready');
   const intro = homePhase==='intro';
   const main = useRef<HTMLElement>(null);
-  const first = useRef(true);
+  const previousPath = useRef(path);
   const destination = destinations.find(d => path === d.path || path.startsWith(d.path+'/'));
   useEffect(()=>{
     if(homePhase==='ready') return;
@@ -44,10 +45,13 @@ function Shell() {
       preference.removeEventListener('change',finish);
     };
   },[homePhase,intro,path]);
+  useLayoutEffect(()=>{
+    if (previousPath.current === path) return;
+    previousPath.current = path;
+    window.scrollTo({top:0, behavior:'instant' as ScrollBehavior});
+    main.current?.focus({preventScroll:true});
+  },[path]);
   useEffect(()=> {
-    window.scrollTo({top:0, behavior:'auto'});
-    if (!first.current) main.current?.focus({preventScroll:true});
-    first.current = false;
     document.title = path === '/' ? `${profile.name} — AI & Applied Intelligence` : `${destination?.title || 'Page not found'} — ${profile.name}`;
     const description = destination ? `${destination.title} — ${destination.text}. ${profile.name}, ${profile.role}.` : `${profile.name}. ${profile.role}. ${profile.opening.description}`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
@@ -60,7 +64,8 @@ function Shell() {
   if(path==='/') page=<Home intro={intro}/>;
   else if(path==='/skills') page=<Explore/>;
   else if(path==='/projects' || path.startsWith('/projects/')) page=<Projects key={path}/>;
-  else if(path==='/journey' || path==='/education') page=<Journey key={path} education={path==='/education'}/>;
+  else if(path==='/journey' || path==='/education' || path==='/teaching') page=<Journey key={path} page={path}/>;
+  else if(path==='/talks') page=<Talks/>;
   else if(['/articles','/publications','/achievements'].includes(path)) page=<Library key={path} page={path}/>;
   else if(path==='/contact') page=<Contact/>;
   else page=<section className="empty-state glass"><span className="eyebrow">404 / A SMALL DETOUR</span><h1>This path is still unexplored.</h1><Link to="/" className="button primary">Back to home <Icon name="arrow"/></Link></section>;
@@ -69,7 +74,7 @@ function Shell() {
     data-home-reveal={path==='/' && homePhase==='reveal' ? true : undefined}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="site-header">
-      <div className="header-actions"><Link className="button header-contact" to="/contact">Let’s talk <Icon name="diagonal"/></Link><ChapterDial key={path} path={path}/></div>
+      <div className="header-actions"><ChapterDial path={path}/></div>
     </header>
     <main ref={main} id="main-content" tabIndex={-1} className={path==='/'?'home-main':'page-main'}><Suspense fallback={<div className="loading-state" role="status">Opening this chapter…</div>}>{page}</Suspense></main>
     <footer className="site-footer">

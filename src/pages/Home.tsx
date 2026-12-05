@@ -1,6 +1,7 @@
 import React from 'react';
 import profile from '../data/profile.json';
 import expertise from '../data/expertiseData.json';
+import {researchWeekTalk as talk} from '../data/talks';
 import Mascot from '../ui/Mascot';
 import HomeChapterRail from '../ui/HomeChapterRail';
 import Icon from '../ui/Icon';
@@ -55,19 +56,18 @@ export default function Home({intro}:{intro:boolean}) {
           <span>{profile.opening.description}</span>
         </Link>}
         <aside className="folio-announcement" aria-labelledby="jev-talk-title">
-          <span className="folio-announcement-icon" aria-hidden="true"><Icon name="megaphone"/></span>
-          <div>
-            <span className="folio-announcement-label">Research Week</span>
-            <h3 id="jev-talk-title">
-              <ExternalLink href="https://alimoeinian.github.io/jev-research-week-2026/">A talk on the JEV model</ExternalLink>
-            </h3>
-            <div className="folio-announcement-meta">
-              <time dateTime="2026-12-14">Monday, December 14, 2026</time> · <span>10:00–11:00 a.m.</span>
-            </div>
-            <div className="folio-announcement-meta">
-              University of Isfahan · Department of Computer Software Engineering<br/>
-              Third floor, Dr. Baraani Hall
-            </div>
+          <span className="folio-announcement-label">
+            <span className="folio-announcement-icon" aria-hidden="true"><Icon name="megaphone"/></span>
+            {talk.event}
+          </span>
+          <h3 id="jev-talk-title">
+            <ExternalLink href={talk.href}>{talk.title}</ExternalLink>
+          </h3>
+          <div className="folio-announcement-meta">
+            <time dateTime={talk.date}>{talk.day}</time> · <span>{talk.time}</span>
+          </div>
+          <div className="folio-announcement-meta">
+            {talk.venue}<br/>{talk.room}
           </div>
         </aside>
       </div>

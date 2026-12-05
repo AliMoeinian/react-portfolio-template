@@ -1,16 +1,20 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, startTransition, useContext, useEffect, useState } from 'react';
 const RouteContext = createContext({path: '/', navigate: (_path: string) => {}});
 const pathNow = () => window.location.pathname.replace(/\/+$/, '') || '/';
 export function Router({children}: {children: React.ReactNode}) {
   const [path, setPath] = useState(pathNow);
   useEffect(() => {
-    const back = () => setPath(pathNow());
+    const back = () => {
+      const next = pathNow();
+      startTransition(() => setPath(next));
+    };
     window.addEventListener('popstate', back);
     return () => window.removeEventListener('popstate', back);
   }, []);
   const navigate = (next: string) => {
     if (next !== window.location.pathname) window.history.pushState({}, '', next);
-    setPath(pathNow());
+    const current = pathNow();
+    startTransition(() => setPath(current));
   };
   return <RouteContext.Provider value={{path, navigate}}>{children}</RouteContext.Provider>;
 }

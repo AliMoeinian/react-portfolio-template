@@ -10,6 +10,8 @@
     },
     {
       "title": "Teaching Assistant – Machine Learning",
+      "githubUrl": "https://github.com/AliMoeinian/Machine-Learning-Preprocessing-EDA-Projects-Fall-2025",
+      "supervisor": "Dr. Reza Ramezani",
       "subtitle": "University of Isfahan",
       "location": "Isfahan Province, Iran",
       "date": "Oct 2025 – Feb 2026",
@@ -45,7 +47,9 @@
       "fullDescription": "Supervised undergraduate interns in a research-focused reimplementation of the FinFRE-RAG paper. Guided the team through understanding the proposed approach and translating it into a working implementation for the fraud detection domain."
     },
       {
-      "title": "Teaching Assistant – Dynamic Complex Networks (Dr. Afsaneh Fatemi)",
+      "title": "Teaching Assistant – Dynamic Complex Networks",
+      "githubUrl": "https://github.com/AliMoeinian/Dynamic-Complex-Networks-UI-Spring-2026",
+      "supervisor": "Dr. Afsaneh Fatemi",
       "subtitle": "University of Isfahan",
       "location": "Isfahan Province, Iran",
       "date": "Feb 2026 – Sep 2026",
@@ -54,7 +58,9 @@
       "fullDescription": "Created a comprehensive final project that challenges students to apply course concepts to real-world network data, fostering critical thinking and practical application of complex network theories."
     },
         {
-      "title": "Teaching Assistant (Lead TA) – Big Data (Dr. Mohammad Ali Nematbakhsh)",
+      "title": "Teaching Assistant (Lead TA) – Big Data",
+      "githubUrl": "https://github.com/AliMoeinian/Big-Data-Processing-Systems-UI-Spring-2026",
+      "supervisor": "Dr. Mohammad Ali Nematbakhsh",
       "subtitle": "University of Isfahan",
       "location": "Isfahan Province, Iran",
       "date": "Feb 2026 – Sep 2026",
@@ -81,7 +87,9 @@
       "fullDescription": "Co-facilitated practical workshops for Teams from Isfahan, Tehran & Dubai, focusing on generative AI tools (ChatGPT, Grok, Gemini, DeepSeek, Qwen, Krea, Julius AI, Sider AI, Gamma, N8N, Cursor) to foster innovation and data-driven decision-making."
     },
       {
-      "title": "Teaching Assistant – Advanced Database (Dr. Mohammad Ali Nematbakhsh)",
+      "title": "Teaching Assistant – Advanced Database",
+      "githubUrl": "https://github.com/AliMoeinian/Advanced-Database-Projects-Fall-2025",
+      "supervisor": "Dr. Mohammad Ali Nematbakhsh",
       "subtitle": "University of Isfahan",
       "location": "Isfahan Province, Iran",
       "date": "Oct 2025 – feb 2026",
@@ -90,7 +98,8 @@
       "fullDescription": "Designed 6 end-to-end, hands-on engineering projects—from JSON/XML and MapReduce to Medallion Architecture—culminating in an Uber-scale analytics platform processing 148K+ real-world records, while mentoring students on advanced indexing, ACID transactions, and LLM-powered Text-to-SQL with vector search."
     },
         {
-      "title": "Teaching Assistant – Advanced Algorithms (Dr. Afsaneh Fatemi)",
+      "title": "Teaching Assistant – Advanced Algorithms",
+      "supervisor": "Dr. Afsaneh Fatemi",
       "subtitle": "University of Isfahan",
       "location": "Isfahan Province, Iran",
       "date": "Oct 2025 – feb 2026",
@@ -99,7 +108,9 @@
       "fullDescription": "Develop engaging practical and coding exercises to enhance student learning and application of advanced algorithmic concepts."
     },
     {
-      "title": "Teaching Assistant – Natural Language Processing (Dr. Reza Ramezani)",
+      "title": "Teaching Assistant – Natural Language Processing",
+      "githubUrl": "https://github.com/AliMoeinian/Natural-Language-Processing-UI-Spring-2026",
+      "supervisor": "Dr. Reza Ramezani",
       "subtitle": "University of Isfahan",
       "location": "Isfahan Province, Iran",
       "date": "Jul 2025 – April 2026",
@@ -126,7 +137,9 @@
       "fullDescription": "As a member of the Big Data Research Group (est. 2017), comprising 6 faculty members, 30 PhD candidates, and 30 master’s students, I contribute to cutting-edge research in data science and big data technologies, fostering collaborative innovation."
     },
     {
-      "title": "Teaching Assistant – Semantic Web and Knowledge Graph (Dr. Reza Ramezani)",
+      "title": "Teaching Assistant – Semantic Web and Knowledge Graph",
+      "githubUrl": "https://github.com/AliMoeinian/Semantic-Web-Association-Rules-Projects-Spring-2025",
+      "supervisor": "Dr. Reza Ramezani",
       "subtitle": "University of Isfahan",
       "location": "Isfahan, Isfahan Province, Iran",
       "date": "Apr 2025 – Jun 2025",
@@ -180,7 +193,8 @@
       "fullDescription": "Supported students in learning C++ programming through real-world examples and project-based learning, emphasizing clean code practices. Introduced software engineering fields and taught soft skills like communication and problem-solving to prepare students for careers."
     },
     {
-      "title": "Research Assistant (Dr. Koorosh Hadian)",
+      "title": "Research Assistant",
+      "supervisor": "Dr. Koorosh Hadian",
       "subtitle": "Islamic Azad University",
       "location": "Isfahan Province, Iran",
       "date": "Aug 2022 – Nov 2022",

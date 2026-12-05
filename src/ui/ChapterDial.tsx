@@ -1,12 +1,65 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Icon from './Icon';
 import {Link} from './router';
 import {destinations} from './shared';
 import {useChapterRail} from './useChapterRail';
 
 const chapters = [{path:'/', title:'Home', icon:'spark', text:'Ali Moeinian'}, ...destinations];
+const desktopQuery = '(min-width: 1024px)';
+const compactTitles: Record<string,string> = {
+  '/skills':'Skills',
+  '/projects':'Projects',
+  '/journey':'Career',
+  '/teaching':'TA',
+  '/articles':'Articles',
+  '/publications':'Books',
+  '/contact':'Contact',
+};
 
 export default function ChapterDial({path}:{path:string}) {
+  const [desktop, setDesktop] = useState(() => window.matchMedia(desktopQuery).matches);
+  useEffect(() => {
+    const viewport = window.matchMedia(desktopQuery);
+    const update = () => setDesktop(viewport.matches);
+    update();
+    viewport.addEventListener('change', update);
+    return () => viewport.removeEventListener('change', update);
+  }, []);
+  return desktop ? <DesktopExplore path={path}/> : <MobileChapterDial key={path} path={path}/>;
+}
+
+function DesktopExplore({path}:{path:string}) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  return <div className="header-explore" data-open={open} onKeyDown={event => {
+    if (!open || event.key !== 'Escape') return;
+    event.preventDefault();
+    setOpen(false);
+    trigger.current?.focus();
+  }}>
+    <button type="button" className="dial-trigger header-explore-trigger" ref={trigger}
+      aria-expanded={open} aria-controls="header-explore-nav" onClick={() => setOpen(value => !value)}>
+      <Icon name={open ? 'close' : 'menu'}/><span>Explore</span>
+    </button>
+    <nav id="header-explore-nav" className="header-explore-nav" aria-label="Portfolio chapters" aria-hidden={!open}>
+      <div className="header-explore-links">
+        {chapters.map((entry,index) => {
+          const active = entry.path === path || (entry.path !== '/' && path.startsWith(entry.path + '/'));
+          const compact = compactTitles[entry.path];
+          return <Link key={entry.path} to={entry.path} className="header-explore-link"
+            style={{'--explore-order':chapters.length - 1 - index} as React.CSSProperties}
+            tabIndex={open ? undefined : -1} aria-current={active ? 'page' : undefined}>
+            <Icon name={entry.icon}/>
+            {compact ? <><span className="header-explore-compact">{compact}</span><span className="header-explore-full">{entry.title}</span></> : entry.title}
+          </Link>;
+        })}
+      </div>
+    </nav>
+  </div>;
+}
+
+function MobileChapterDial({path}:{path:string}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);

@@ -64,7 +64,9 @@ function ChapterWheel() {
           const link = track.current?.children[next]?.querySelector('a');
           if (link) {select(next);link.focus({preventScroll:true});}
         }}>
-        <img className="cover-tile-art" alt="" src={asset(covers[entry.path])} loading="lazy"/>
+        {covers[entry.path]
+          ? <img className="cover-tile-art" alt="" src={asset(covers[entry.path])} loading="lazy"/>
+          : <span className={`home-chapter-symbol home-chapter-symbol--${entry.tone}`} aria-hidden="true"><Icon name={entry.icon}/></span>}
         <div className="home-chapter-card-copy cover-tile-copy">
           <h3>{entry.title} <Icon name="diagonal"/></h3><p>{entry.text}</p>
           {entry.path==='/projects'&&<small>{projects.length} projects to explore</small>}
