@@ -8,7 +8,7 @@ Run `npm start`. On the homepage, click Ali's main figure ten times to open the 
 
 Progress lives only in `sessionStorage` for the current tab, with an in-memory fallback. Direct archive URLs are guarded by the same presentation flow, but this is a UI convention rather than access control. Archive routes include `noindex, nofollow` metadata.
 
-The optional shared code is configured as the server environment variable `ARCHIVE_FRIEND_CODE`. To exercise it with the local production build, run `node --env-file=.env.local scripts/preview.cjs` after building. Set the same variable in the Vercel project before deploying the shortcut.
+The shared shortcut has a server-side default. A four-digit `ARCHIVE_FRIEND_CODE` environment variable overrides it. To exercise the shortcut with the local production build, run `node scripts/preview.cjs` after building.
 
 ## Categories
 
