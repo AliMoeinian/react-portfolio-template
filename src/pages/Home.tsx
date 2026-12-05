@@ -5,6 +5,7 @@ import Mascot from '../ui/Mascot';
 import HomeChapterRail from '../ui/HomeChapterRail';
 import Icon from '../ui/Icon';
 import {Link} from '../ui/router';
+import {ExternalLink} from '../ui/shared';
 
 const expertiseDetails = [
   {icon:'data', summary:'Data pipelines and model evaluation'},
@@ -37,7 +38,26 @@ export default function Home({intro}:{intro:boolean}) {
       <a className="folio-scroll" href="#about-ali" aria-label="Scroll to About"><span aria-hidden="true">↓</span></a>
     </section>
     <section className="folio-about" id="about-ali" aria-labelledby="about-ali-title">
-      <div><p className="eyebrow">About</p><h2 id="about-ali-title">{profile.headline}</h2></div>
+      <div>
+        <p className="eyebrow">About</p>
+        <h2 id="about-ali-title">{profile.headline}</h2>
+        <aside className="folio-announcement" aria-labelledby="jev-talk-title">
+          <span className="folio-announcement-icon" aria-hidden="true"><Icon name="megaphone"/></span>
+          <div>
+            <span className="folio-announcement-label">Research Week</span>
+            <h3 id="jev-talk-title">
+              <ExternalLink href="https://alimoeinian.github.io/jev-research-week-2026/">A talk on the JEV model</ExternalLink>
+            </h3>
+            <div className="folio-announcement-meta">
+              <time dateTime="2026-12-14">Monday, December 14, 2026</time> · <span>10:00–11:00 a.m.</span>
+            </div>
+            <div className="folio-announcement-meta">
+              University of Isfahan · Department of Computer Software Engineering<br/>
+              Third floor, Dr. Baraani Hall
+            </div>
+          </div>
+        </aside>
+      </div>
       <div><dl className="folio-expertise">
           {expertise.map(({title},index)=><div key={title}>
             <dt><span className="folio-expertise-mark"><Icon name={expertiseDetails[index].icon}/></span>{title}</dt>
