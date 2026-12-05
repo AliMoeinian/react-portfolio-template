@@ -1,0 +1,151 @@
+.archive-world.archive-gate-world {
+  padding-block-start:10px;
+  background:radial-gradient(ellipse at 50% 43%,#142f46,#09172a 60%,#071427);
+}
+.archive-gate-world .archive-ambient {display:none}
+.archive-gate-world .archive-gate-exit {
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:1px solid #8bc4dc30;border-radius:50%;color:#bed3e3;
+  background:#162d4280;transition:color .2s,border-color .2s,background .2s;
+}
+.archive-gate-world .archive-gate-exit:hover {color:#f0fcff;border-color:#8bd4f2;background:#24465e}
+.archive-gate-exit .icon {width:18px;height:18px;rotate:180deg}
+
+.archive-password {
+  display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+  width:min(100%,385px);block-size:calc(100svh - 58px);min-block-size:370px;margin-inline:auto;
+  padding-block:0 32px;--slot-gap:clamp(6px,1.6vw,10px);
+}
+.password-panel {grid-row:2;min-width:0}
+.archive-world .password-panel h1 {
+  margin:0 0 clamp(20px,4vw,32px);color:#edf5f9;
+  font:400 clamp(27px,6.6vw,44px)/1.1 Georgia,'Times New Roman',serif;
+  text-align:center;letter-spacing:-.035em;
+  animation:password-heading-in .58s ease-out both;
+}
+.password-form {display:grid;justify-items:center;gap:14px}
+.password-field {position:relative;width:min(100%,328px);min-width:0}
+.password-field input {
+  position:absolute;z-index:1;inset:0;width:100%;height:100%;margin:0;padding:0;
+  opacity:0;cursor:text;font-size:16px;
+}
+.password-slots {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--slot-gap)}
+.password-slot {
+  display:grid;place-items:center;min-width:0;height:clamp(54px,15vw,72px);
+  border:1px solid #88c5da50;border-radius:11px;color:#edf9fe;
+  background:linear-gradient(165deg,#263d51,#13283c 77%);
+  box-shadow:inset 0 1px #f6ffff12,0 5px 12px #0003;
+  font:600 clamp(25px,7vw,36px)/1 ui-monospace,'Courier New',monospace;
+  transition:border-color .2s ease,background .2s ease;
+  animation:password-slot-in .53s calc(var(--slot-index) * 60ms + 90ms) cubic-bezier(.2,.72,.22,1) both;
+}
+.password-slot:empty::after {content:'';width:12px;height:1px;background:#7997a7}
+.password-field:focus-within .password-slot {border-color:#79bad98e}
+.password-field:focus-within .password-slot[data-current=true],
+.password-field:focus-within:not(:has([data-current=true])) .password-slot:last-child {
+  outline:2px solid #9be3fa;outline-offset:2px;
+}
+.password-submit {
+  min-width:128px;min-height:44px;padding:8px 24px;border-radius:11px;
+  border:1px solid #a8efca80;color:#e7fff0;font:650 14px/1.1 'Segoe UI',sans-serif;
+  background:linear-gradient(155deg,#85d9a947,#3a816638),#153d33c9;
+  box-shadow:inset 0 1px #ddffeb3f,0 5px 15px #04161b66;
+  backdrop-filter:blur(10px);transition:background-color .2s,border-color .2s,transform .2s;
+}
+.password-submit:not(:disabled):hover {background-color:#28634b;border-color:#a4edc3;transform:translateY(-1px)}
+.password-submit:disabled {opacity:.58;cursor:default}
+.password-hint button {
+  display:grid;place-items:center;min-width:44px;min-height:44px;
+  border:1px solid #85c8e273;border-radius:11px;color:#d6f4ff;background:#203e56;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.password-hint .icon {width:19px;height:19px}
+.password-hint button:hover {background:#326886;border-color:#9ee7fe;color:#fff}
+.archive-password :is(button,a):focus-visible {outline-color:#9be3fa;outline-offset:3px}
+
+.password-feedback {
+  grid-row:3;display:flex;flex-direction:column;min-width:0;min-height:0;padding-block-start:18px;
+}
+.password-feedback:empty {padding:0}
+.password-feedback .password-attempts {
+  flex:none;margin:0 0 8px;color:#b5d2e0;text-align:right;
+  font:500 11px/1.2 ui-monospace,'Courier New',monospace;
+}
+.password-history {
+  flex:0 1 min(156px,30svh);min-height:0;overflow:auto;
+  scrollbar-gutter:stable;overscroll-behavior:contain;
+  border:1px solid #88c5da2b;border-radius:10px;background:#07172865;
+  animation:password-heading-in .24s ease-out both;
+}
+.password-history:focus-visible {outline:2px solid #9be3fa;outline-offset:3px}
+.password-history table {width:100%;border-collapse:collapse;text-align:center;font:13px/1.2 ui-monospace,'Courier New',monospace}
+.password-history thead {position:sticky;top:0;background:#13283b;color:#b5d2e0}
+.password-history :is(th,td) {padding:8px 5px;border-bottom:1px solid #88c5da20}
+.password-history thead th {font:600 11px/1 'Segoe UI',sans-serif}
+.password-history tbody th {letter-spacing:.12em;color:#d9ebf7}
+.password-history tbody td:nth-of-type(1) {color:#98f0cf}
+.password-history tbody td:nth-of-type(2) {color:#f1cc96}
+.password-history tbody td:nth-of-type(3) {color:#b2c5d3}
+.password-history tbody tr:first-child {background:#29455738}
+.password-history tbody tr:last-child :is(th,td) {border-bottom:0}
+.password-hint {display:flex;flex:none;align-items:center;gap:10px;margin-top:9px}
+.password-hint button {border-color:#85c8e243;background:#10243a;color:#efd69f}
+.password-clue {color:#f1dbaf;font:600 16px/1 ui-monospace,'Courier New',monospace;letter-spacing:.11em}
+
+.password-opening .password-panel h1,
+.password-opening :is(.password-submit,.password-feedback) {animation:password-controls-away .28s ease both}
+.password-opening .password-slot {
+  animation:password-lock-in .58s calc(var(--slot-index) * 43ms) cubic-bezier(.2,.8,.24,1) both;
+}
+.password-doors {position:fixed;z-index:6;inset:0;pointer-events:none;overflow:hidden}
+.password-doors span {
+  position:absolute;inset-block:0;width:50%;background:linear-gradient(100deg,#050f20,#0e2639);
+  box-shadow:0 0 35px #6fddff6e;
+  animation:password-door var(--opening-duration) cubic-bezier(.58,.12,.3,1) both;
+}
+.password-doors span:first-child {left:0;border-right:1px solid #a2ddf3;--exit:-102%}
+.password-doors span:last-child {right:0;border-left:1px solid #a2ddf3;--exit:102%}
+
+.archive-gate-world:has(.password-denied) .archive-utility {visibility:hidden}
+.password-denied {
+  position:fixed;z-index:7;inset:0;display:grid;place-items:center;padding:20px;
+  text-align:center;background:radial-gradient(ellipse at center,#4e1422,#190910 72%);
+  animation:password-denied-in 220ms ease-out both;
+}
+.password-denied-card {width:min(620px,100%);border-block:2px solid #ed65749c;padding:clamp(26px,6vw,46px) 10px}
+.archive-world .password-denied h1 {
+  margin:0;color:#ff7583;text-wrap:balance;
+  font:750 clamp(46px,10vw,96px)/.97 'Segoe UI',sans-serif;letter-spacing:-.055em;
+}
+.archive-world .password-denied p {margin:14px 0 0;color:#ffd9df;font-size:clamp(14px,3.5vw,18px)}
+.password-denied-countdown {width:min(165px,60%);height:3px;margin:20px auto 0;border-radius:3px;background:#ffd9df2b;overflow:hidden}
+.password-denied-countdown span {
+  display:block;width:100%;height:100%;background:#ff7583;transform-origin:left;
+  animation:password-denied-countdown var(--denial-duration) linear both;
+}
+@keyframes password-heading-in {from {opacity:0;translate:0 7px}}
+@keyframes password-slot-in {from {opacity:0;translate:0 10px;scale:.94}}
+@keyframes password-controls-away {to {opacity:0;translate:0 -4px}}
+@keyframes password-lock-in {
+  48%,74% {
+    translate:calc((1.5 - var(--slot-index)) * (var(--slot-gap) + 2px)) 0;
+    border-color:#b8f9eb;color:#f2fffe;box-shadow:0 0 24px #79f0d666,inset 0 0 13px #acfff333;
+  }
+  to {opacity:0;scale:.94;translate:calc((1.5 - var(--slot-index)) * (var(--slot-gap) + 2px)) 0}
+}
+@keyframes password-door {
+  0%,32% {opacity:0;translate:0 0}
+  50% {opacity:1;translate:0 0}
+  100% {opacity:1;translate:var(--exit) 0}
+}
+@keyframes password-denied-in {from {opacity:0}}
+@keyframes password-denied-countdown {to {transform:scaleX(0)}}
+@media(max-height:550px) {
+  .archive-password {grid-template-rows:minmax(0,.35fr) auto minmax(0,1fr);padding-block-end:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .archive-password *, .archive-password *::after, .password-denied, .password-denied-countdown span {
+    animation:none!important;transition:none!important;
+  }
+  .password-doors {display:none}
+}

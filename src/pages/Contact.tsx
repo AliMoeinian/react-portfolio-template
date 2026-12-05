@@ -159,7 +159,7 @@ export default function Contact(){
 
   return <div className="compact-page contact-content">
     <div className="contact-email">
-      <PageHeader eyebrow="Let’s connect" title="A conversation away." description={profile.opening.description}/>
+      <PageHeader title="Let’s Connect"/>
       <div className="email-reveal-stage" ref={emailStage}>
         {revealed ? <div className="email-row email-visible">
           <span>{email()}</span>

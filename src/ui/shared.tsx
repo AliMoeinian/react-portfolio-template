@@ -13,28 +13,28 @@ export const destinations = [
   {path:'/achievements', title:'Achievements', icon:'award', text:'Milestones that mean something', tone:'amber'},
   {path:'/contact', title:'Let’s connect', icon:'mail', text:'Good things start with a conversation', tone:'blue'},
 ];
-export function PageHeader({eyebrow, title, description}: {eyebrow?:string; title:string; description?:string}) {
+export function PageHeader({title}: {title:string}) {
   return <header className="page-heading">
-    <div className="page-heading-nav"><Link to="/" className="back-link"><Icon name="arrow"/> Back to home</Link>
-      {eyebrow && <p className="eyebrow">{eyebrow.replace(/^\d+\s*\/\s*/, '')}</p>}
-    </div>
-    <h1>{title}</h1>{description && <p className="lead">{description}</p>}
+    <div className="page-heading-nav"><Link to="/" className="back-link"><Icon name="arrow"/> Back to home</Link></div>
+    <h1>{title}</h1>
   </header>;
 }
 export function ExternalLink({href, children, className=''}: {href:string; children:React.ReactNode; className?:string}) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}<Icon name="diagonal"/><span className="sr-only"> (opens in a new tab)</span></a>;
 }
-export function RecordRow({title, subtitle, period, supervisor, mark, badge, children}:{
+export function RecordRow({title, subtitle, period, supervisor, mark, badge, id, initiallyOpen, children}:{
   title: string;
   subtitle?: string;
   period?: string;
   supervisor?: string;
   mark?: React.ReactNode;
   badge?: React.ReactNode;
+  id?: string;
+  initiallyOpen?: boolean;
   children: React.ReactNode;
 }) {
-  return <li className="record-row">
-    <details>
+  return <li className="record-row" id={id}>
+    <details open={initiallyOpen}>
       <summary>
         {mark && <span className="record-mark" aria-hidden="true">{mark}</span>}
         <span className="record-heading">

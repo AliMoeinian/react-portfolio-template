@@ -1,89 +1,155 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Link, useRoute} from '../ui/router';
-import {archiveSequence, nextArchiveStep, readArchiveProgress, saveArchiveProgress} from '../ui/archiveAccess';
-import mascot from '../assets/images/ali-voxel-mascot.png';
+import Icon from '../ui/Icon';
+import {useRoute} from '../ui/router';
+import {archiveGuessLimit, exitArchiveRound, isArchiveRoundDenied, readArchiveProgress, scoreArchiveGuess, startArchiveRound, submitArchiveGuess} from '../ui/archiveAccess';
+import './gate.scss';
 
-const glyphs:Record<string,string> = {moon:'☾',diamond:'◇',star:'✦'};
-export default function Gate() {
-  const {navigate}=useRoute();
-  const [step,setStep]=useState(()=>readArchiveProgress().sequence);
-  const [chosen,setChosen]=useState<string[]>(()=>archiveSequence.slice(0,readArchiveProgress().sequence));
-  const [broken,setBroken]=useState(false);
-  const [hint,setHint]=useState(false);
-  const [message,setMessage]=useState('The second step is hidden in plain sight.');
-  const [opening,setOpening]=useState(false);
-  const navigation=useRef(navigate);
-  navigation.current=navigate;
-  useEffect(()=>{
-    if(!opening)return;
-    saveArchiveProgress({unlocked:true});
-    const timer=window.setTimeout(()=>navigation.current('/unlisted'),10200);
-    return ()=>window.clearTimeout(timer);
-  },[opening]);
-  const select=(symbol:string)=>{
-    if(step===3||broken)return;
-    const next=nextArchiveStep(step,symbol);
-    if(next===0){
-      setChosen(previous=>[...previous,symbol].slice(0,3));setBroken(true);setStep(0);saveArchiveProgress({sequence:0});
-      setMessage('The glass rejected that sequence. Watch it rebuild, then try again.');
-      window.setTimeout(()=>{setChosen([]);setBroken(false);setMessage('The second step is hidden in plain sight.');},850);
-      return;
-    }
-    setChosen(previous=>[...previous,symbol]);setStep(next);saveArchiveProgress({sequence:next});
-    setMessage(next===3?'The lock remembers you. The handle is alive — lift it.':`${next} of 3 signals found. Keep following the pattern.`);
-  };
-  return <section className={`archive-gate ${opening?'gate-opening':''}`} aria-labelledby="gate-title">
-    <div className="gate-copy"><p className="archive-kicker"><span className="archive-led"/> SIGNAL FOUND / CHAPTER 00</p>
-      <h1 id="gate-title">You found<br/>the <em>crack.</em><br/><span>Now find<br/>the way in.</span></h1>
-      <div className="gate-instruction"><span className="small-index">02 /</span><div><p aria-live="polite">{message}</p><button className="archive-text-button" onClick={()=>setHint(v=>!v)} aria-expanded={hint}> {hint?'Hide the clue':'A little nudge?'} <span>↗</span></button>{hint&&<p className="gate-hint">Moon. Diamond. Star. Find and select them in that order, then lift the handle. You can also use Tab and the arrow keys.</p>}</div></div>
-      <span className="gate-fineprint">Some doors only open for the curious.</span>
-    </div>
-    <div className="gate-machine">
-      <span className="machine-orbit orbit-a"/><span className="machine-orbit orbit-b"/>
-      <div className="signal-fields" aria-label="Scattered signals">
-        {['star','moon','diamond'].map((symbol,i)=><button key={symbol} className={`signal signal-${symbol} ${archiveSequence.slice(0,step).includes(symbol)?'signal-found':''}`} onClick={()=>select(symbol)} aria-label={`${symbol} signal`} disabled={step===3||broken}><span>{glyphs[symbol]}</span><small>0{i+1}</small></button>)}
-      </div>
-      <div className="machine-label"><span>UNLISTED ACCESS DEVICE</span><span>EST. 2026 — UNIT 06</span></div>
-      {step===3&&!opening&&<div className="scroll-activated" role="status"><span>✓</span><div><strong>ACCESS SCROLL ACTIVATED</strong><small>THE ASCENT MECHANISM IS NOW LIVE</small></div></div>}
-      <div className="lever-tilt"><Lever ready={step===3} onOpen={()=>setOpening(true)}/></div>
-      <div className={`machine-code ${broken?'code-broken':''}`} aria-label={`Signal sequence: ${chosen.length?chosen.join(', '):'empty'}`} aria-live="polite"><span>SEQUENCE CHAMBER</span><div>{[0,1,2].map(i=><span key={i} className={chosen[i]?(broken&&i===chosen.length-1?'wrong':'lit'):''}>{chosen[i]?glyphs[chosen[i]]:<b>{i+1}</b>}<i/></span>)}</div></div>
-      <div className="machine-caption">{opening?'CONNECTION ESTABLISHED':step===3?'LOCK RELEASED / LIFT TO ENTER':'AWAITING A FAMILIAR PATTERN'}</div>
-    </div>
-    {readArchiveProgress().unlocked&&<Link to="/unlisted" className="archive-return">Your archive is already open ↗</Link>}
-    {opening&&<div className="gate-transition" aria-hidden="true">
-      <div className="unlock-lock"><span className="unlock-shackle"/><span className="unlock-lock-body"><i/></span></div>
-      <div className="unlock-welcome">
-        <div className="unlock-message"><span>✦ ARCHIVE KEEPER</span><strong>Welcome to the other side.</strong><small>You earned this entrance.</small></div>
-        <img src={mascot} alt="" width="1163" height="1352"/>
-      </div>
-      <span className="transition-core"/><span className="transition-ring ring-one"/><span className="transition-ring ring-two"/>
-      <span className="transition-beam beam-one"/><span className="transition-beam beam-two"/><span className="transition-beam beam-three"/><span className="transition-beam beam-four"/>
-      <span className="transition-particle particle-one"/><span className="transition-particle particle-two"/><span className="transition-particle particle-three"/><span className="transition-particle particle-four"/><span className="transition-particle particle-five"/>
-      <div className="transition-access"><strong>ACCESS GRANTED</strong><small>OPENING THE UNLISTED ARCHIVE</small></div>
-    </div>}
-  </section>;
+const openingDuration = 1240;
+const denialDuration = 3200;
+const slots = [0,1,2,3];
+
+function normalizeGuess(input:string) {
+  return input.replace(/[٠-٩۰-۹]/g, digit => String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) % 10))
+    .replace(/\D/g,'').slice(0,slots.length);
 }
 
-function Lever({ready,onOpen}:{ready:boolean;onOpen:()=>void}) {
-  const [value,setValue]=useState(0);
-  const track=useRef<HTMLDivElement>(null);
-  const dragStart=useRef<{y:number;value:number;travel:number}|null>(null);
-  const progress=useRef(0);
-  const completed=useRef(false);
-  const setProgress=(next:number)=>{progress.current=next;setValue(next);};
-  const complete=()=>{if(completed.current)return;completed.current=true;setProgress(100);onOpen();};
-  const finish=()=>{dragStart.current=null;if(progress.current>=88)complete();else setProgress(0);};
-  return <div className={`archive-lever ${ready?'lever-ready':''}`} ref={track}>
-    <span className="lever-rail"/><span className="lever-mark">↑</span>
-    <div className="lever-handle" role="slider" tabIndex={0} aria-label="Lift the archive handle" aria-disabled={!ready} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)} aria-valuetext={ready?`${Math.round(value)} percent lifted`:'Locked. Find the three signals first.'} aria-orientation="vertical" style={{bottom:`calc(18px + ${value / 100} * var(--lever-travel))`}}
-      onPointerDown={e=>{if(!ready||completed.current)return;e.preventDefault();e.currentTarget.focus();e.currentTarget.setPointerCapture(e.pointerId);dragStart.current={y:e.clientY,value:progress.current,travel:(track.current?.getBoundingClientRect().height||400)*.53};}}
-      onPointerMove={e=>{const start=dragStart.current;if(!start)return;setProgress(Math.max(0,Math.min(100,start.value+(start.y-e.clientY)/start.travel*100)));}}
-      onPointerUp={e=>{if(!dragStart.current)return;finish();if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
-      onPointerCancel={()=>{dragStart.current=null;if(!completed.current)setProgress(0);}}
-      onLostPointerCapture={()=>{if(dragStart.current){dragStart.current=null;setProgress(0);}}}
-      onKeyDown={e=>{if(!ready||completed.current)return;if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','Home','End','Enter',' '].includes(e.key)){e.preventDefault();if(e.key==='Enter'||e.key===' '||e.key==='End'){complete();return;}const next=e.key==='Home'?0:Math.max(0,Math.min(100,value+(['ArrowUp','ArrowRight'].includes(e.key)?20:-20)));setProgress(next);if(next===100)complete();}}}>
-      <span>↗</span><small>{ready?'LIFT':'LOCKED'}</small>
-    </div>
-    <span className="lever-side">THE OTHER SIDE OF ALI</span>
+function GuessHistory({code, guesses}:{code:string; guesses:string[]}) {
+  return <div className="password-history" role="region" aria-label="Previous guesses" tabIndex={0}>
+    <table aria-label="Guess history">
+      <thead><tr>
+        <th scope="col">Guess</th><th scope="col">Exact</th><th scope="col">Misplaced</th><th scope="col">Wrong</th>
+      </tr></thead>
+      <tbody>
+        {guesses.slice().reverse().map((guess,index) => {
+          const {exact,misplaced,absent} = scoreArchiveGuess(code,guess);
+          return <tr key={guesses.length-index}>
+            <th scope="row">{guess}</th><td>{exact}</td><td>{misplaced}</td><td>{absent}</td>
+          </tr>;
+        })}
+      </tbody>
+    </table>
   </div>;
+}
+
+export default function Gate() {
+  const {navigate} = useRoute();
+  const navigation = useRef(navigate);
+  navigation.current = navigate;
+  const field = useRef<HTMLInputElement>(null);
+  const request = useRef<AbortController>();
+  const [round,setRound] = useState(() => {
+    const progress = readArchiveProgress();
+    return progress.code || progress.unlocked ? progress : startArchiveRound();
+  });
+  const [guess,setGuess] = useState('');
+  const [checking,setChecking] = useState(false);
+  const [showHint,setShowHint] = useState(false);
+  const {code,guesses,unlocked} = round;
+  const denied = isArchiveRoundDenied(round);
+  const lastGuess = guesses[guesses.length-1];
+  const result = lastGuess ? scoreArchiveGuess(code,lastGuess) : null;
+  const slottedValue = guess || (unlocked ? code : '');
+
+  useEffect(() => () => {
+    request.current?.abort();
+    request.current = undefined;
+  },[]);
+
+  useEffect(() => {
+    if (!unlocked) return;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => navigation.current('/unlisted',{replace:true}), reducedMotion ? 0 : openingDuration);
+    return () => window.clearTimeout(timer);
+  },[unlocked]);
+
+  useEffect(() => {
+    if (!denied) return;
+    const timer = window.setTimeout(() => {
+      exitArchiveRound();
+      navigation.current('/',{replace:true});
+    }, denialDuration);
+    return () => window.clearTimeout(timer);
+  },[denied]);
+
+  async function submit(event:React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (guess.length !== slots.length || unlocked || denied || request.current) return;
+
+    let friendPassVerified = false;
+    if (guess !== code) {
+      const pending = new AbortController();
+      request.current = pending;
+      setChecking(true);
+      const timer = window.setTimeout(() => pending.abort(), 2500);
+      try {
+        const response = await fetch('/api/archive-pass', {
+          method:'POST', headers:{Authorization:`Bearer ${guess}`}, signal:pending.signal,
+        });
+        friendPassVerified = response.status === 204;
+      } catch { /* The regular puzzle still works if verification is unavailable. */ }
+      finally { window.clearTimeout(timer); }
+
+      if (request.current !== pending) return;
+      request.current = undefined;
+      setChecking(false);
+    }
+
+    const next = submitArchiveGuess(guess,friendPassVerified);
+    setRound(next);
+    if (next.unlocked || isArchiveRoundDenied(next)) field.current?.blur();
+    else {
+      setGuess('');
+      field.current?.focus({preventScroll:true});
+    }
+  }
+
+  if (denied) return <section className="password-denied" role="alert"
+    style={{'--denial-duration':`${denialDuration}ms`} as React.CSSProperties}>
+    <div className="password-denied-card">
+      <h1>Access denied</h1>
+      <p>Returning to the homepage…</p>
+      <div className="password-denied-countdown" aria-hidden="true"><span/></div>
+    </div>
+  </section>;
+
+  return <section className={`archive-password${unlocked?' password-opening':''}`}
+    style={{'--opening-duration':`${openingDuration}ms`} as React.CSSProperties} aria-labelledby="gate-title">
+    <div className="password-panel">
+      <h1 id="gate-title">Find the password</h1>
+      <form className="password-form" onSubmit={submit} aria-busy={checking}>
+        <div className="password-field">
+          <input ref={field} aria-label="Four-digit password" inputMode="numeric" type="text"
+            autoComplete="off" spellCheck={false} dir="ltr" value={slottedValue}
+            onChange={event => setGuess(normalizeGuess(event.target.value))} disabled={unlocked} readOnly={checking}/>
+          <div className="password-slots" aria-hidden="true">
+            {slots.map(index => <span key={index} className="password-slot" data-current={index === guess.length}
+              style={{'--slot-index':index} as React.CSSProperties}>{slottedValue[index]}</span>)}
+          </div>
+        </div>
+        <button className="password-submit" type="submit" disabled={guess.length !== slots.length || unlocked || checking}>
+          {checking ? 'Checking…' : 'Check'}
+        </button>
+      </form>
+    </div>
+    <div className="password-feedback">
+      {guesses.length > 0 && <>
+        <p className="password-attempts">{guesses.length} / {archiveGuessLimit} guesses</p>
+        <GuessHistory code={code} guesses={guesses}/>
+      </>}
+      {guesses.length >= 3 && !unlocked && <div className="password-hint">
+        <button type="button" aria-label={showHint?'Hide hint':'Show hint'} aria-expanded={showHint}
+          aria-controls="password-clue" onClick={() => setShowHint(value => !value)}>
+          <Icon name="bulb"/>
+        </button>
+        <span id="password-clue" hidden={!showHint} className="password-clue">
+          <span aria-hidden="true">{code[0]} · · ·</span>
+          <span className="sr-only">The first digit is {code[0]}.</span>
+        </span>
+      </div>}
+    </div>
+    <p className="sr-only" role="status">
+      {unlocked ? 'Archive unlocked.' : result && `${lastGuess}: ${result.exact} exact, ${result.misplaced} misplaced, ${result.absent} wrong.`}
+    </p>
+    {unlocked && <div className="password-doors" aria-hidden="true"><span/><span/></div>}
+  </section>;
 }

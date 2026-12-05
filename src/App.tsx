@@ -5,7 +5,7 @@ import {destinations} from './ui/shared';
 import profile from './data/profile.json';
 import Home from './pages/Home';
 import ChapterDial from './ui/ChapterDial';
-import {saveArchiveProgress} from './ui/archiveAccess';
+import {exitArchiveRound} from './ui/archiveAccess';
 const Explore = lazy(()=>import('./pages/Explore'));
 const Projects = lazy(()=>import('./pages/Projects'));
 const Journey = lazy(()=>import('./pages/Journey'));
@@ -87,7 +87,7 @@ function SiteRoutes(){
   const {path}=useRoute();
   const previousPath=useRef(path);
   useEffect(()=>{
-    if(previousPath.current.startsWith('/unlisted')&&!path.startsWith('/unlisted')) saveArchiveProgress({discovered:false,sequence:0,unlocked:false});
+    if(previousPath.current.startsWith('/unlisted')&&!path.startsWith('/unlisted')) exitArchiveRound();
     previousPath.current=path;
   },[path]);
   return path==='/unlisted'||path.startsWith('/unlisted/')

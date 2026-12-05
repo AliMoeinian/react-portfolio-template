@@ -9,7 +9,7 @@ const categoryIcons = ['robot','data','layers','code','data','layers','journey',
 export default function Explore() {
   const [active,setActive]=useState<number|null>(0);
   return <>
-    <PageHeader eyebrow="02 / THE TOOLKIT" title="Skills that connect the dots." description="From language models to data platforms, a toolkit built through research, teaching and hands-on projects."/>
+    <PageHeader title="Skills & Tools"/>
     <div className="skill-dice-list">
       {skills.map((group,index)=>{
         const open=active===index;

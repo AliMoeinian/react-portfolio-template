@@ -1,5 +1,6 @@
 import React, { createContext, startTransition, useContext, useEffect, useState } from 'react';
-const RouteContext = createContext({path: '/', navigate: (_path: string) => {}});
+type Navigate = (path:string, options?:{replace?:boolean}) => void;
+const RouteContext = createContext<{path:string; navigate:Navigate}>({path:'/', navigate:()=>{}});
 const pathNow = () => window.location.pathname.replace(/\/+$/, '') || '/';
 export function Router({children}: {children: React.ReactNode}) {
   const [path, setPath] = useState(pathNow);
@@ -11,8 +12,11 @@ export function Router({children}: {children: React.ReactNode}) {
     window.addEventListener('popstate', back);
     return () => window.removeEventListener('popstate', back);
   }, []);
-  const navigate = (next: string) => {
-    if (next !== window.location.pathname) window.history.pushState({}, '', next);
+  const navigate:Navigate = (next, {replace = false} = {}) => {
+    if (next !== window.location.pathname) {
+      if (replace) window.history.replaceState({}, '', next);
+      else window.history.pushState({}, '', next);
+    }
     const current = pathNow();
     startTransition(() => setPath(current));
   };

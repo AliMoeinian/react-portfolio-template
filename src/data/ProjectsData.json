@@ -109,7 +109,7 @@
     "slug": "digital-health-assistant",
     "title": "AI-Powered Digital Health Assistant",
     "oneLiner": "Conversational health assistant with search‑augmented intelligence.",
-    "description": "Co‑developing a privacy‑respecting agent with persistent context, real‑time knowledge retrieval, and onboarding UI for long‑term wellness engagement.",
+    "description": "Co‑developed a privacy‑respecting agent with persistent context, real‑time knowledge retrieval, and onboarding UI for long‑term wellness engagement.",
     "tags": [
       "AI Agent",
       "LLM",
@@ -117,29 +117,12 @@
       "Healthcare",
       "Frontend"
     ],
-    "status": "WIP",
+    "status": "Released",
     "level": "Advanced",
     "category": "AI & NLP",
     "image": "digital-health-assistant",
     "href": null,
     "featured": true
-  },
-  {
-    "slug": "insideforge",
-    "title": "InsideForge",
-    "oneLiner": "Blending code, intelligence, and insight — details under wraps.",
-    "description": "An ambitious platform in the making, pushing how programming knowledge is transformed, documented, and explored.",
-    "tags": [
-      "AI",
-      "Data‑Driven",
-      "Innovation"
-    ],
-    "status": "WIP",
-    "level": "Advanced",
-    "category": "AI & NLP",
-    "image": "insideforge",
-    "href": null,
-    "featured": false
   },
   {
     "slug": "healthagent",

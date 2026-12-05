@@ -4,9 +4,11 @@ This archive is a discoverable Easter egg, not private storage or authentication
 
 ## Local review
 
-Run `npm start`. On the homepage, click Ali's main figure ten times and explicitly choose **Follow the signal**. Solve the gate with **moon -> diamond -> star**, then drag the handle upward. Leaving through **Back to the surface** resets discovery and puzzle progress.
+Run `npm start`. On the homepage, click Ali's main figure ten times to open the gate. Enter four digits to guess the code. Each guess reports the count of exact, misplaced, and wrong digits. Refreshing keeps the same code and guess history. Returning to the surface clears the guesses and the next portal entry starts a fresh round.
 
 Progress lives only in `sessionStorage` for the current tab, with an in-memory fallback. Direct archive URLs are guarded by the same presentation flow, but this is a UI convention rather than access control. Archive routes include `noindex, nofollow` metadata.
+
+The optional shared code is configured as the server environment variable `ARCHIVE_FRIEND_CODE`. To exercise it with the local production build, run `node --env-file=.env.local scripts/preview.cjs` after building. Set the same variable in the Vercel project before deploying the shortcut.
 
 ## Categories
 

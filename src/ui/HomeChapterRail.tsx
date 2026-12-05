@@ -8,7 +8,8 @@ import {useChapterRail} from './useChapterRail';
 const initialChapter = 2;
 const covers:Record<string,string> = {
   '/skills':'chapter-skills', '/projects':'chapter-projects',
-  '/journey':'chapter-career', '/education':'chapter-education', '/articles':'chapter-articles',
+  '/journey':'chapter-career', '/education':'chapter-education',
+  '/teaching':'chapter-teaching', '/talks':'chapter-talks', '/articles':'chapter-articles',
   '/publications':'chapter-books', '/achievements':'chapter-achievements',
   '/contact':'chapter-contact'
 };
