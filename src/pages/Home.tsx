@@ -41,6 +41,19 @@ export default function Home({intro}:{intro:boolean}) {
       <div>
         <p className="eyebrow">About</p>
         <h2 id="about-ali-title">{profile.headline}</h2>
+      </div>
+      <div>
+        <dl className="folio-expertise">
+          {expertise.map(({title},index)=><div key={title}>
+            <dt><span className="folio-expertise-mark"><Icon name={expertiseDetails[index].icon}/></span>{title}</dt>
+            <dd>{expertiseDetails[index].summary}</dd>
+          </div>)}
+        </dl>
+        {profile.opening.active && <Link className="folio-availability" to={profile.opening.href}>
+          <span className="eyebrow"><i aria-hidden="true"/> Available now · {profile.opening.label}</span>
+          <strong>{profile.opening.title} <Icon name="diagonal"/></strong>
+          <span>{profile.opening.description}</span>
+        </Link>}
         <aside className="folio-announcement" aria-labelledby="jev-talk-title">
           <span className="folio-announcement-icon" aria-hidden="true"><Icon name="megaphone"/></span>
           <div>
@@ -57,18 +70,6 @@ export default function Home({intro}:{intro:boolean}) {
             </div>
           </div>
         </aside>
-      </div>
-      <div><dl className="folio-expertise">
-          {expertise.map(({title},index)=><div key={title}>
-            <dt><span className="folio-expertise-mark"><Icon name={expertiseDetails[index].icon}/></span>{title}</dt>
-            <dd>{expertiseDetails[index].summary}</dd>
-          </div>)}
-        </dl>
-        {profile.opening.active && <Link className="folio-availability" to={profile.opening.href}>
-          <span className="eyebrow"><i aria-hidden="true"/> Available now · {profile.opening.label}</span>
-          <strong>{profile.opening.title} <Icon name="diagonal"/></strong>
-          <span>{profile.opening.description}</span>
-        </Link>}
       </div>
     </section>
     <section id="chapters" className="folio-chapters" aria-labelledby="explore-title">

@@ -212,7 +212,7 @@ body:has(.chapter-dial[open]) {overflow:hidden}
 .folio-about p:not(.eyebrow) {font-size:clamp(16px,2.1vw,23px);line-height:1.52;color:inherit;margin:0 0 20px}
 .folio-about .eyebrow {color:var(--folio-muted)}
 .folio-announcement {
-  display:flex;align-items:flex-start;gap:12px;max-width:500px;
+  display:flex;align-items:flex-start;gap:12px;max-width:580px;
   margin-top:20px;padding:12px 14px;
   border:1px solid var(--folio-stroke);border-radius:12px;
   background:var(--folio-paper);
@@ -220,6 +220,15 @@ body:has(.chapter-dial[open]) {overflow:hidden}
 .folio-announcement-icon {
   display:grid;place-items:center;flex:none;width:32px;height:32px;
   border-radius:8px;background:#eed9d7;color:var(--folio-red);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio-announcement-icon {animation:announcement-pulse 3.2s ease-out infinite}
+}
+@keyframes announcement-pulse {
+  0%, 50%, 100% {transform:rotate(0);box-shadow:0 0 0 0 transparent}
+  12% {transform:rotate(-9deg);box-shadow:0 0 0 2px #8b25204d}
+  24% {transform:rotate(5deg);box-shadow:0 0 0 6px #8b252000}
+  36% {transform:rotate(0);box-shadow:0 0 0 6px #8b252000}
 }
 .folio-announcement .icon {width:17px;height:17px}
 .folio-announcement-label {
