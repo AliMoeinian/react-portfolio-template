@@ -1,4 +1,5 @@
 import React, {useLayoutEffect, useState} from 'react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import projects from '../data/ProjectsData.json';
 import Icon from './Icon';
 import {Link} from './router';
@@ -30,11 +31,20 @@ function positionCards(rail: HTMLDivElement) {
 
 export default function HomeChapterRail() {
   const [open,setOpen]=useState(false);
+  const reducedMotion=useReducedMotion();
   return <div className="chapter-disclosure">
     <button className="chapter-launch" type="button" onClick={()=>setOpen(current=>!current)} aria-expanded={open} aria-controls="home-chapter-wheel">
       <Icon name={open?'close':'layers'}/><span>{open?'Close chapters':'Explore chapters'}</span>
     </button>
-    <div id="home-chapter-wheel" hidden={!open}>{open&&<ChapterWheel/>}</div>
+    <div id="home-chapter-wheel" aria-hidden={!open}>
+      <AnimatePresence>
+        {open && <motion.div key="chapters" initial={false} animate={{height:'auto', opacity:1, y:0}}
+          exit={{height:0, opacity:0, y:reducedMotion?0:12}}
+          transition={{duration:reducedMotion?0:.28, ease:'easeInOut'}} style={{overflow:'clip'}}>
+          <ChapterWheel/>
+        </motion.div>}
+      </AnimatePresence>
+    </div>
   </div>;
 }
 

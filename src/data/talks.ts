@@ -8,3 +8,11 @@ export const researchWeekTalk = {
   room: 'Third floor, Dr. Baraani Hall',
   href: 'https://alimoeinian.github.io/jev-research-week-2026/',
 };
+
+export const detaxTalk = {
+  title: 'DeTaX: Temporal Reasoning in Small Language Models',
+  event: 'Oral presentation · IKT 2026',
+  conferenceDates: 'December 22–24, 2026',
+  venue: 'Vali-e-Asr University of Rafsanjan',
+  href: 'https://iktconference.ir/2026/fa',
+};

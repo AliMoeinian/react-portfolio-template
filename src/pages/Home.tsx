@@ -1,7 +1,7 @@
 import React from 'react';
 import profile from '../data/profile.json';
 import expertise from '../data/expertiseData.json';
-import {researchWeekTalk as talk} from '../data/talks';
+import {detaxTalk as talk} from '../data/talks';
 import Mascot from '../ui/Mascot';
 import HomeChapterRail from '../ui/HomeChapterRail';
 import Icon from '../ui/Icon';
@@ -55,19 +55,19 @@ export default function Home({intro}:{intro:boolean}) {
           <strong>{profile.opening.title} <Icon name="diagonal"/></strong>
           <span>{profile.opening.description}</span>
         </Link>}
-        <aside className="folio-announcement" aria-labelledby="jev-talk-title">
+        <aside className="folio-announcement" aria-labelledby="featured-talk-title">
           <span className="folio-announcement-label">
             <span className="folio-announcement-icon" aria-hidden="true"><Icon name="megaphone"/></span>
             {talk.event}
           </span>
-          <h3 id="jev-talk-title">
+          <h3 id="featured-talk-title">
             <ExternalLink href={talk.href}>{talk.title}</ExternalLink>
           </h3>
           <div className="folio-announcement-meta">
-            <time dateTime={talk.date}>{talk.day}</time> · <span>{talk.time}</span>
+            Conference dates · {talk.conferenceDates}
           </div>
           <div className="folio-announcement-meta">
-            {talk.venue}<br/>{talk.room}
+            {talk.venue}
           </div>
         </aside>
       </div>
