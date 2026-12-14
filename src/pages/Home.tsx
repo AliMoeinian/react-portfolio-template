@@ -63,9 +63,9 @@ export default function Home({intro}:{intro:boolean}) {
           <h3 id="featured-talk-title">
             <ExternalLink href={talk.href}>{talk.title}</ExternalLink>
           </h3>
-          <div className="folio-announcement-meta">
-            Conference dates · {talk.conferenceDates}
-          </div>
+          <time className="folio-announcement-meta" dateTime={talk.dateTime}>
+            {talk.day} · {talk.time}
+          </time>
           <div className="folio-announcement-meta">
             {talk.venue}
           </div>
