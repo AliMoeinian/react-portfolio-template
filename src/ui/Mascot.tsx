@@ -29,16 +29,23 @@ export default function Mascot({intro}:{intro:boolean}) {
   const stage = useRef<HTMLDivElement>(null);
   const avatar = useRef<HTMLDivElement>(null);
   const character = useRef<HTMLButtonElement>(null);
+  const head = useRef<HTMLImageElement>(null);
   const wrist = useRef<HTMLImageElement>(null);
   const wave = useRef<ReturnType<typeof animate>>();
+  const nod = useRef<ReturnType<typeof animate>>();
   const timer = useRef<number>();
   const entering = clicks === 10;
   const resting = intro || reduced || !visible || entering;
 
   const playWave = useCallback(()=>{
     const hand = wrist.current;
-    if (!hand) return;
+    const face = head.current;
+    if (!hand || !face) return;
     wave.current?.stop();
+    nod.current?.stop();
+    nod.current = animate(face,{
+      transform:[getComputedStyle(face).transform,'rotate(3deg) translateY(0.5%)','rotate(-2deg)','rotate(0deg)']
+    },{duration:1.12,times:[0,.28,.62,1],ease:'easeInOut'});
     wave.current = animate(hand,{
       transform:[getComputedStyle(hand).transform,'rotate(-13deg)','rotate(9deg)','rotate(-8deg)','rotate(3deg)','rotate(0deg)']
     },{duration:.87,times:[0,.19,.39,.58,.78,1],ease:'easeInOut'});
@@ -64,6 +71,7 @@ export default function Mascot({intro}:{intro:boolean}) {
   useEffect(()=>()=>{
     window.clearTimeout(timer.current);
     wave.current?.stop();
+    nod.current?.stop();
   },[]);
   useLayoutEffect(()=>{
     if (!intro || !avatar.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -86,7 +94,9 @@ export default function Mascot({intro}:{intro:boolean}) {
   useLayoutEffect(()=>{
     if (!resting) return;
     wave.current?.stop();
+    nod.current?.stop();
     wrist.current?.style.removeProperty('transform');
+    head.current?.style.removeProperty('transform');
   },[resting]);
   useLayoutEffect(()=>{
     if (!entering) return;
@@ -131,6 +141,7 @@ export default function Mascot({intro}:{intro:boolean}) {
         onPointerEnter={event=>{if (!resting && event.pointerType==='mouse') playWave();}}>
         <span className="folio-figure-art">
           <img className="folio-figure-body" src={mascot} alt="Ali’s waving voxel character" width="1163" height="1352" draggable={false}/>
+          <img className="folio-figure-head" ref={head} src={mascot} alt="" width="1163" height="1352" draggable={false}/>
           <img className="folio-figure-hand" ref={wrist} src={mascot} alt="" width="1163" height="1352" draggable={false}/>
         </span>
       </button>

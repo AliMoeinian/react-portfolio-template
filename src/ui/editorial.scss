@@ -436,7 +436,12 @@ body:has(.chapter-dial[open]) {overflow:hidden}
 }
 .folio-character img {width:100%;height:auto;display:block}
 .folio-figure-body {
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 37%,18.3% 37%,24.4% 36%,29.4% 34%,31% 32.5%,31% 17%,0 17%);
+  clip-path:polygon(31% 28%,38% 28%,41% 31%,46% 34%,52% 34%,58% 30%,61% 28%,100% 28%,
+    100% 100%,0 100%,0 37%,18.3% 37%,24.4% 36%,29.4% 34%,31% 32.5%);
+}
+.folio-figure-head {
+  position:absolute;inset:0;transform-origin:49% 34%;
+  clip-path:polygon(31% 0,68% 0,68% 28.8%,61% 28.8%,58% 31.5%,52% 35.5%,46% 35.5%,40% 32.5%,31% 29%);
 }
 .folio-figure-hand {
   position:absolute;inset:0;transform-origin:22.4% 34.6%;
@@ -497,6 +502,11 @@ html:has(.portal-scene) {overflow:hidden;background:#052f42}
   background:radial-gradient(ellipse,#9ef26565,transparent 66%);
   animation:portal-glow var(--portal-duration) both;
 }
+.portal-target::after {
+  content:"";position:absolute;z-index:5;inset:15% -12%;border-radius:50%;
+  background:radial-gradient(ellipse,#f5ffe2 0%,#b3ff8a9c 25%,transparent 69%);
+  animation:portal-flare var(--portal-duration) ease-out both;
+}
 .portal-vortex,.portal-front {
   position:absolute;inset:0;
   animation:portal-open var(--portal-duration) both;
@@ -536,9 +546,11 @@ html:has(.portal-scene) {overflow:hidden;background:#052f42}
 .portal-sparks i:nth-child(6) {--spark-x:37%;--spark-y:94%;--spark-turn:183deg;--spark-delay:675ms}
 .portal-sparks i:nth-child(7) {--spark-x:38%;--spark-y:8%;--spark-turn:-20deg;--spark-delay:795ms}
 .portal-passage {position:absolute;z-index:2;inset:0}
+.portal-swing {position:absolute;inset:0;transform-origin:var(--portal-x) var(--portal-y)}
 .portal-captured-figure {
   position:absolute;left:0;top:0;width:var(--portal-figure-width);aspect-ratio:1163 / 1352;
   transform-origin:22% 29%;filter:drop-shadow(0 10px 16px #001a2885);
+  animation:portal-rim-light var(--portal-duration) ease-in-out both;
 }
 .portal-captured-figure img {position:absolute;inset:0;display:block;width:100%;height:100%}
 .portal-surprised {animation:portal-reaction var(--portal-duration) both}
@@ -569,8 +581,9 @@ html:has(.portal-scene) {overflow:hidden;background:#052f42}
   0%,14% {transform:scale(.15,.04);opacity:0}
   22% {transform:scale(.78,.55);opacity:1}
   30% {transform:scale(1.06,1.03);opacity:1}
-  42%,81% {transform:scale(1,1);opacity:1}
-  91% {transform:scale(1.06,.86);opacity:1}
+  42%,76% {transform:scale(1,1);opacity:1}
+  90% {transform:scale(1.08,1.02);opacity:1}
+  96% {transform:scale(.84,.06);opacity:1}
   100% {transform:scale(.14,.025);opacity:0}
 }
 @keyframes portal-glow {
@@ -585,7 +598,17 @@ html:has(.portal-scene) {overflow:hidden;background:#052f42}
   to {opacity:0;transform:rotate(var(--spark-turn,40deg)) translateY(-33px) scale(.15)}
 }
 @keyframes portal-reaction {0%,29% {opacity:0} 37%,100% {opacity:1}}
-@keyframes portal-cable {0%,21%,91%,100% {opacity:0} 27%,84% {opacity:1}}
+@keyframes portal-cable {0%,20%,79%,100% {opacity:0} 24%,76% {opacity:1}}
+@keyframes portal-rim-light {
+  0%,35% {filter:drop-shadow(0 10px 16px #001a2885) brightness(1)}
+  68% {filter:drop-shadow(0 -4px 9px #91ff8644) brightness(1.06)}
+  88%,100% {filter:drop-shadow(0 -2px 12px #b6ff83) brightness(1.5)}
+}
+@keyframes portal-flare {
+  0%,73%,100% {opacity:0;transform:scale(.4,.1)}
+  88% {opacity:.55;transform:scale(.9,.65)}
+  95% {opacity:.95;transform:scale(1.2,.22)}
+}
 
 /* Interior pages use the same paper, ink and image cards as the cover. */
 .editorial-shell .page-main {max-width:1320px;width:min(100% - 10vw,1320px);padding:32px 0 68px;animation:none}
